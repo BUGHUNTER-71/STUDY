@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e2a4a">
+<meta name="description" content="SSC ২০২৭ — ৫৩ দিনের রুটিন ট্র্যাকার। টপিক টিক দাও, অগ্রগতি সেভ করো, যেকোনো দিনে ফিরে দেখো।">
+<title>Mission Comeback — SSC রুটিন ট্র্যাকার</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e8553d'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Mission Comeback — SSC routine tracker ===== */
+:root{
+  --bg:#f4efe4; --card:#fffdf7; --card2:#faf6ec; --ink:#182039; --muted:#6e7485;
+  --line:#e5dcc8; --line2:#efe8d9;
+  --accent:#c2410c; --accent2:#e8553d; --accent-soft:#fde8dc;
+  --ok:#2f7d5c; --ok-soft:#e3f3ea; --warn:#b7791f; --warn-soft:#fdf1d6;
+  --info:#3e63dd; --info-soft:#e8edfc; --danger:#b91c1c;
+  --navy:#1e2a4a; --navy2:#2c3d68;
+  --shadow:0 6px 24px rgba(24,32,57,.07); --shadow2:0 12px 40px rgba(24,32,57,.16);
+  --r:16px; --r2:12px;
+}
+:root[data-theme="dark"]{
+  --bg:#111522; --card:#1a2032; --card2:#151b2a; --ink:#edf0f7; --muted:#9aa3b8;
+  --line:#2a3350; --line2:#232c45;
+  --accent:#f97316; --accent2:#fb923c; --accent-soft:#3a2318;
+  --ok:#4ade80; --ok-soft:#14301f; --warn:#fbbf24; --warn-soft:#34290f;
+  --info:#8aa4ff; --info-soft:#1a2442; --danger:#f87171;
+  --navy:#0c1222; --navy2:#182342;
+  --shadow:none; --shadow2:0 12px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);min-height:100vh;
+  font-family:'Hind Siliguri','Noto Sans Bengali','SolaimanLipi',system-ui,sans-serif;
+  font-size:15px;line-height:1.55;padding-bottom:40px;overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4{margin:0;line-height:1.25}
+p{margin:0}
+[hidden]{display:none!important}
+::selection{background:var(--accent-soft)}
+:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 10px;max-width:1120px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#ffb27a,#e8553d);display:grid;place-items:center;font-size:22px;flex:0 0 auto;box-shadow:0 6px 16px rgba(232,85,61,.3)}
+.brand h1{font-size:19px;letter-spacing:.2px;white-space:nowrap}
+.brand .sub{color:var(--muted);font-size:12.5px;margin-top:1px}
+.headright{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12.5px;white-space:nowrap}
+.pill.warm{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:700}
+.pill.clock{font-variant-numeric:tabular-nums;font-weight:600}
+.iconbtn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:16px;flex:0 0 auto}
+.iconbtn:hover{background:var(--card2)}
+
+/* ---------- save bar ---------- */
+.savebar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+.savebar-in{max-width:1120px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sstat{font-size:12.5px;flex:1 1 180px;min-width:0;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sstat b{color:var(--ok);font-weight:600}
+.sstat .dot{width:7px;height:7px;border-radius:50%;background:var(--warn);flex:0 0 auto}
+.sstat.saved .dot{background:var(--ok)}
+.btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{padding:8px 12px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;text-decoration:none}
+.btn:hover{background:var(--card2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,var(--line))}
+.btn.small{padding:5px 9px;font-size:12.5px;min-height:30px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 4px;max-width:1120px;margin:0 auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;padding:8px 13px;border-radius:11px;border:1px solid transparent;background:transparent;font-weight:600;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.tabs button:hover{background:var(--card);color:var(--ink)}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+main{max-width:1120px;margin:0 auto;padding:10px 16px 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+.muted{color:var(--muted);font-size:13px}
+.hint{color:var(--muted);font-size:12.5px;margin:2px 2px 10px}
+.sectionTitle{display:flex;align-items:center;gap:8px;margin:18px 2px 8px;font-size:14px;font-weight:700;letter-spacing:.2px}
+.sectionTitle .n{background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:11.5px;padding:1px 8px;border-radius:999px;font-weight:600}
+
+/* ---------- hero ---------- */
+.hero{display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:20px;padding:18px;margin:12px 0 12px;box-shadow:var(--shadow2);position:relative;overflow:hidden;flex-wrap:wrap}
+.hero::after{content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero::before{content:"";position:absolute;right:70px;bottom:-70px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.04)}
+.hero .kicker{font-size:12.5px;opacity:.78;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.hero .dayno{font-size:34px;font-weight:700;line-height:1.15;margin:2px 0 0;letter-spacing:.5px}
+.hero .dayno small{font-size:14px;font-weight:500;opacity:.65}
+.hero .date{font-size:13.5px;opacity:.85;margin-top:2px}
+.hero .tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.htag{font-size:11.5px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);padding:2px 9px;border-radius:999px}
+.htag.rev{background:rgba(255,210,122,.18);border-color:rgba(255,210,122,.35);color:#ffd27a;font-weight:700}
+.hero .navb{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.hero .navb .btn{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.2);color:#fff;min-height:33px;padding:6px 10px;font-size:12.5px}
+.hero .navb .btn:hover{background:rgba(255,255,255,.2)}
+.ring{--p:0;width:104px;height:104px;border-radius:50%;background:conic-gradient(#ffa06b calc(var(--p)*1%),rgba(255,255,255,.16) 0);display:grid;place-items:center;flex:0 0 auto;position:relative;z-index:1}
+.ring>div{width:80px;height:80px;border-radius:50%;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1px}
+.ring b{font-size:19px;line-height:1}
+.ring span{font-size:9.5px;opacity:.72;line-height:1.2}
+.hero .motiv{font-size:11.5px;opacity:.66;margin-top:10px;max-width:420px}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+@media(min-width:720px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tile span{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile b{font-size:21px;font-variant-numeric:tabular-nums;line-height:1.3}
+
+/* ---------- subject strip ---------- */
+.strip{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.schip{flex:0 0 auto;display:flex;flex-direction:column;gap:3px;padding:7px 11px;border-radius:12px;border:1px solid var(--line);background:var(--card);min-width:96px;text-align:left}
+.schip:hover{background:var(--card2)}
+.schip.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.schip .srow{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.schip .sdot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.schip .scount{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.schip .sbar{height:3px;border-radius:99px;background:var(--line2);overflow:hidden;width:100%}
+.schip .sbar i{display:block;height:100%;border-radius:99px}
+
+/* ---------- task cards ---------- */
+.task{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c,#999);border-radius:15px;padding:12px 13px;margin-bottom:9px;box-shadow:var(--shadow);transition:border-color .15s}
+.task.doneCard{border-color:color-mix(in srgb,var(--ok) 45%,var(--line));border-left-color:var(--ok);background:linear-gradient(180deg,var(--ok-soft),var(--card) 70%)}
+.thead{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:5px;color:#fff;font-size:11px;padding:2px 9px;border-radius:999px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.kindtag{font-size:10.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);padding:1px 7px;border-radius:999px;white-space:nowrap}
+.kindtag.rev{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,var(--line));background:var(--warn-soft)}
+.status{font-size:10.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap;margin-left:auto;font-weight:600}
+.status.done{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.status.mcq{background:var(--info-soft);color:var(--info);border-color:transparent}
+.status.sq{background:#f0e9ff;color:#6d45c9;border-color:transparent}
+.status.cq{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.status.basic{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.status.read{background:var(--card2);color:var(--muted)}
+:root[data-theme="dark"] .status.sq{background:#2a2140;color:#c4b5fd}
+.task h4{font-size:14.5px;margin:7px 0 0;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.task .subnote{font-size:11.5px;color:var(--muted);margin-top:2px}
+.stages{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.stage{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:9px;border:1px solid var(--line);background:var(--card2);font-size:11.5px;font-weight:600;color:var(--muted);min-height:30px;user-select:none}
+.stage .box{width:14px;height:14px;border-radius:4px;border:1.5px solid currentColor;display:grid;place-items:center;font-size:10px;line-height:1;flex:0 0 auto}
+.stage.on{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:var(--ok-soft)}
+.stage.on .box{background:var(--ok);border-color:var(--ok);color:#fff}
+.stage:active{transform:scale(.97)}
+.taskfoot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px;padding-top:8px;border-top:1px dashed var(--line2)}
+.tbtn{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:8px;border:1px solid transparent;background:transparent;font-size:11.5px;color:var(--muted);min-height:28px}
+.tbtn:hover{background:var(--card2);color:var(--ink)}
+.tbtn.run{color:var(--accent);background:var(--accent-soft);font-variant-numeric:tabular-nums;font-weight:700}
+.tbtn.time{font-variant-numeric:tabular-nums}
+.taskfoot .spacer{flex:1}
+.miniCount{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ---------- day grid ---------- */
+.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.dcard{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:9px 10px;display:flex;flex-direction:column;gap:3px;min-height:86px;overflow:hidden}
+.dcard:hover{background:var(--card2)}
+.dcard .dn{font-size:18px;font-weight:700;line-height:1.1}
+.dcard .dd{font-size:10.5px;color:var(--muted)}
+.dcard .dp{font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--muted);margin-top:auto}
+.dcard .dbar{height:4px;border-radius:9px;background:var(--line2);overflow:hidden;margin-top:2px}
+.dcard .dbar i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.dcard.good{border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.dcard.good .dn{color:var(--ok)}
+.dcard.partial{border-color:color-mix(in srgb,var(--warn) 40%,var(--line))}
+.dcard.today{outline:2px solid var(--accent);outline-offset:1px}
+.dcard.rev::after{content:"R";position:absolute;top:7px;right:8px;font-size:10px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:0 4px}
+.dcard .axb{font-size:9.5px;color:var(--info);font-weight:700}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 12px;font-size:11.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1px solid var(--line)}
+
+/* ---------- subjects / chapters ---------- */
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+.search{flex:1 1 160px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px;min-width:120px}
+.subjHead{width:100%;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;text-align:left;margin-top:8px}
+.subjHead:hover{background:var(--card2)}
+.subjHead .sp{flex:1;min-width:40px}
+.subjHead .cnt{font-size:11.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.chev{color:var(--muted);font-size:12px}
+.chrow{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin:7px 0}
+.chtop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chname{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:600;font-size:14px;min-width:0}
+.chname span{overflow-wrap:anywhere}
+.chbot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:7px}
+.mini{font-size:12px;color:var(--muted);display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap}
+.chrow .stages{margin-top:7px}
+.chrow .taskfoot{margin-top:6px;padding-top:5px}
+
+/* ---------- bars / progress ---------- */
+.bar{height:7px;background:var(--line2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
+.subjProg{margin:10px 0}
+.subjProg .top{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;margin-bottom:4px}
+.subjProg .top b{font-weight:600}
+.subjProg .top span{color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ---------- focus ---------- */
+.modes{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;background:var(--card2);border:1px solid var(--line);padding:4px;border-radius:13px;margin-bottom:12px}
+.mode{padding:7px 13px;border-radius:9px;border:none;background:transparent;font-weight:600;font-size:12.5px;color:var(--muted)}
+.mode.on{background:var(--card);box-shadow:var(--shadow);color:var(--ink)}
+.clockBig{font-size:clamp(54px,14vw,86px);font-weight:700;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:2px;line-height:1.05;margin:16px 0 4px}
+.clockSub{text-align:center;color:var(--muted);font-size:12.5px;margin-bottom:14px}
+.center{justify-content:center}
+.formrow{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:8px 0}
+.field{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--muted)}
+.field input,.field select,.field textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;color:var(--ink);min-width:0}
+.field textarea{min-height:84px;resize:vertical}
+input[type=number]{font-variant-numeric:tabular-nums}
+
+/* ---------- notes ---------- */
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c,#999);border-radius:13px;padding:11px 12px;margin-bottom:8px}
+.note p{white-space:pre-wrap;font-size:13.5px;margin-top:5px;overflow-wrap:anywhere}
+.nhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nhead .muted{margin-left:auto;font-size:11px}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
+.chip{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;color:var(--muted)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* ---------- settings ---------- */
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.setrow:last-child{border-bottom:none}
+.setrow .sl{flex:1 1 220px;min-width:0}
+.setrow .sl b{display:block;font-size:13.5px}
+.setrow .sl span{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
+.kbd{font-family:ui-monospace,monospace;font-size:11.5px;background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+
+/* ---------- modal ---------- */
+.modalWrap{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(12,18,34,.55);backdrop-filter:blur(3px)}
+.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow2)}
+.modal h3{font-size:17px;margin-bottom:2px}
+.modal .mhint{font-size:12px;color:var(--muted);margin-bottom:12px}
+.modal .actions{display:flex;gap:7px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.seg{display:flex;gap:4px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg label{flex:1;text-align:center;font-size:12px;padding:6px 8px;border-radius:7px;color:var(--muted);cursor:pointer}
+.seg input{display:none}
+.seg input:checked+span{color:var(--ink)}
+.seg label:has(input:checked){background:var(--card);box-shadow:var(--shadow);color:var(--ink);font-weight:600}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(130px);background:var(--ink);color:var(--bg);padding:9px 15px;border-radius:11px;transition:transform .28s ease;max-width:92vw;z-index:100;font-size:13px;text-align:center;box-shadow:var(--shadow2);pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ---------- DND overlay ---------- */
+.dnd{position:fixed;inset:0;z-index:90;background:radial-gradient(circle at 50% 30%,#1b2747,#080c17 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.dnd .badgeDnd{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;opacity:.6;border:1px solid rgba(255,255,255,.22);padding:4px 12px;border-radius:999px}
+.dnd .clockDnd{font-size:clamp(64px,18vw,120px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;margin:18px 0 2px}
+.dnd .dndsub{opacity:.65;font-size:13px;max-width:440px;margin-bottom:22px}
+.dnd .dndbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.dnd .dndbtns .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#fff}
+.dnd .dndbtns .btn.primary{background:var(--accent);border-color:var(--accent)}
+.dnd .quotebox{margin-top:30px;font-size:12.5px;opacity:.5;max-width:460px}
+.dnd .now{font-size:12.5px;opacity:.55;font-variant-numeric:tabular-nums}
+
+/* ---------- misc ---------- */
+.empty{padding:26px 14px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:14px;background:var(--card2)}
+.stack{display:grid;gap:10px}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mb0{margin-bottom:0}
+.small{font-size:12px}
+.okTxt{color:var(--ok);font-weight:600}
+.warnTxt{color:var(--warn);font-weight:600}
+.blueTxt{color:var(--info);font-weight:600}
+.divider{height:1px;background:var(--line2);margin:12px 0}
+
+@media(max-width:560px){
+  .top{padding:11px 12px 8px}
+  .brand h1{font-size:17px}
+  .brand .sub{font-size:11px}
+  .logo{width:38px;height:38px;border-radius:12px;font-size:19px}
+  .headright .pill.clock{display:none}
+  .savebar-in{padding:7px 12px}
+  .sstat{flex:1 1 100%;order:2;font-size:11.5px}
+  .btns{order:1;width:100%;justify-content:space-between}
+  .btns .btn{flex:1;padding:7px 6px;font-size:12px;min-height:34px}
+  .tabs{padding:8px 12px 2px}
+  main{padding:8px 12px 22px}
+  .hero{padding:14px;gap:10px}
+  .hero .dayno{font-size:28px}
+  .ring{width:88px;height:88px}
+  .ring>div{width:68px;height:68px}
+  .ring b{font-size:16px}
+  .ring span{font-size:8.5px}
+  .task{padding:11px}
+  .status{margin-left:0}
+  .stage{padding:5px 8px}
+}
+@media print{.savebar,.tabs,.top,.taskfoot,.navb{display:none!important}}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">🎯</div>
+    <div>
+      <h1>Mission Comeback</h1>
+      <p class="sub" id="subtitle">SSC ২০২৭ • ৫৩ দিনের রুটিন • v3.2</p>
+    </div>
+  </div>
+  <div class="headright">
+    <span class="pill clock" id="clock">--:--</span>
+    <span class="pill warm" id="pillDay">Day ১ / ৫৩</span>
+    <button class="iconbtn" data-act="dnd" title="Do Not Disturb — শুধু টাইমার" aria-label="Do Not Disturb">🔕</button>
+    <button class="iconbtn" data-act="theme" title="থিম বদলাও" aria-label="থিম বদলাও">🌙</button>
+  </div>
+</header>
+
+<div class="savebar">
+  <div class="savebar-in">
+    <div class="sstat" id="saveStatus"><span class="dot"></span> স্বয়ংক্রিয় সেভ চালু</div>
+    <div class="btns">
+      <button class="btn primary" data-act="save">💾 সেভ</button>
+      <button class="btn" id="folderBtn" data-act="folder">📁 ফোল্ডার</button>
+      <button class="btn" data-act="export">⬇ Export</button>
+      <button class="btn" data-act="import">⬆ Import</button>
+    </div>
+  </div>
+</div>
+
+<nav class="tabs" id="tabs" aria-label="মূল মেনু">
+  <button data-tab="today" class="on">📅 আজ</button>
+  <button data-tab="routine">🗓️ রুটিন</button>
+  <button data-tab="subjects">📚 বিষয়</button>
+  <button data-tab="focus">⏳ ফোকাস</button>
+  <button data-tab="stats">📈 পরিসংখ্যান</button>
+  <button data-tab="notes">📝 নোট</button>
+  <button data-tab="settings">⚙️ সেটিংস</button>
+</nav>
+
+<main id="view"></main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="dnd" id="dnd" hidden>
+  <span class="badgeDnd">Do Not Disturb</span>
+  <div class="clockDnd" id="dndClock">২৫:০০</div>
+  <div class="dndsub">এখন শুধু একটা টপিক। ফোন উল্টো রাখো, নোটিফিকেশন বন্ধ। টাইমার শেষ হলে একটা সেশন যোগ হবে।</div>
+  <div class="dndbtns">
+    <button class="btn primary" id="dndToggle" data-act="dndStart">▶ শুরু করো</button>
+    <button class="btn" data-act="dndReset">↺ রিসেট</button>
+    <button class="btn" data-act="dndClose">✕ বন্ধ করো</button>
+  </div>
+  <div class="quotebox">“তুমি আজ যা করবে, তাই আগামীকালের তুমি।”</div>
+  <div class="now" id="dndNow"></div>
+</div>
+
+<div id="modalRoot"></div>
+<input type="file" id="fileImport" accept="application/json,.json" hidden>
+
+<script>
+/* SSC 45-day routine v3.2 - generated from ssc-routine-45day-v3-2.pdf */
+const SEED = {"title":"MISSION COMEBACK IN 45 DAYS","version":"v3.2","start":"2026-12-07","end":"2027-01-20","totalDays":53,"items":{"b1pair-1":{"s":"Bangla 1st","l":"গদ্য: অভাগীর স্বর্গ + পদ্য: ঝর্ণার গান"},"b2g3-21-23":{"s":"Bangla 2nd","l":"পরিচ্ছেদ ২১: ক্রিয়া + পরিচ্ছেদ ২২: ক্রিয়াবিশেষণ + পরিচ্ছেদ ২৩: অনুসর্গ"},"phy-2":{"s":"Physics","l":"অধ্যায় ২: গতি"},"bgs-3-h1":{"s":"BGS","l":"অধ্যায় ৩: সৌরজগৎ ও ভূমণ্ডল (অর্ধেক ১)"},"passage-1":{"s":"English","l":"Seen Passage 1 (U-14, L-2(B)): Countries of the world… hydroelectric energy"},"math-4":{"s":"Math","l":"অধ্যায় ৪: সূচক ও লগারিদম"},"hm-2":{"s":"H.math","l":"অধ্যায় ২: বীজগাণিতিক রাশি"},"eng-g-gap-filling-with-clues":{"s":"English","l":"Gap Filling with Clues"},"bgs-3-h2":{"s":"BGS","l":"অধ্যায় ৩: সৌরজগৎ ও ভূমণ্ডল (অর্ধেক ২)"},"engw-paragraph":{"s":"English","l":"Writing — Paragraph"},"islam-1-h1":{"s":"ধর্ম (ইসলাম)","l":"অধ্যায় ১: আকাইদ ও নৈতিক জীবন (অর্ধেক ১)"},"bio-1":{"s":"Biology","l":"অধ্যায় ১: জীবনপাঠ"},"chem-3":{"s":"Chemistry","l":"অধ্যায় ৩: পদার্থের গঠন"},"ict-1":{"s":"ICT","l":"অধ্যায় ১: তথ্য ও যোগাযোগ প্রযুক্তি ও আমাদের বাংলাদেশ"},"bgs-5-h1":{"s":"BGS","l":"অধ্যায় ৫: নদ-নদী ও প্রাকৃতিক সম্পদ (অর্ধেক ১)"},"passage-2":{"s":"English","l":"Seen Passage 2 (U-8, L-1(B)): 'Heritage' is what we inherit… architectural beauties of Bangladesh"},"math-5":{"s":"Math","l":"অধ্যায় ৫: এক চলকবিশিষ্ট সমীকরণ"},"b1pair-2":{"s":"Bangla 1st","l":"গদ্য: বই পড়া + পদ্য: ওমর ফারুক"},"hm-8":{"s":"H.math","l":"অধ্যায় ৮: ত্রিকোণমিতি"},"bgs-5-h2":{"s":"BGS","l":"অধ্যায় ৫: নদ-নদী ও প্রাকৃতিক সম্পদ (অর্ধেক ২)"},"engw-email":{"s":"English","l":"Writing — E-mail/Letter/Application"},"bio-2":{"s":"Biology","l":"অধ্যায় ২: জীবকোষ ও টিস্যু"},"eng-g-substitution-table":{"s":"English","l":"Substitution Table"},"phy-4":{"s":"Physics","l":"অধ্যায় ৪: কাজ, ক্ষমতা ও শক্তি"},"bgs-7-h1":{"s":"BGS","l":"অধ্যায় ৭: সরকারের বিভিন্ন অঙ্গ (অর্ধেক ১)"},"passage-3":{"s":"English","l":"Seen Passage 3 (U-2, L-3(A)): Human being can neither change… dioxide when we clear forests"},"chem-4":{"s":"Chemistry","l":"অধ্যায় ৪: পর্যায় সারণি"},"b1pair-3":{"s":"Bangla 1st","l":"গদ্য: সুভা + পদ্য: অন্ধ বধূ"},"math-6":{"s":"Math","l":"অধ্যায় ৬: রেখা, কোণ ও ত্রিভুজ"},"bgs-7-h2":{"s":"BGS","l":"অধ্যায় ৭: সরকারের বিভিন্ন অঙ্গ (অর্ধেক ২)"},"engw-composition":{"s":"English","l":"Writing — Short Composition"},"islam-1-h2":{"s":"ধর্ম (ইসলাম)","l":"অধ্যায় ১: আকাইদ ও নৈতিক জীবন (অর্ধেক ২)"},"sl-d7-i0":{"s":"Revision","l":"সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও"},"sl-d7-i1":{"s":"BGS","l":"Revision: এই সপ্তাহের BGS অর্ধেক অধ্যায়গুলো রিভিশন"},"sl-d7-i2":{"s":"English","l":"English revision — এই সপ্তাহের Seen passage + writing রিভিশন"},"b2g3-24-26":{"s":"Bangla 2nd","l":"পরিচ্ছেদ ২৪: যোজক + পরিচ্ছেদ ২৫: আবেগ + পরিচ্ছেদ ২৬: নির্দেশক"},"hm-9":{"s":"H.math","l":"অধ্যায় ৯: সূচকীয় ও লগারিদমীয় ফাংশন"},"bio-3":{"s":"Biology","l":"অধ্যায় ৩: কোষ বিভাজন"},"bgs-11-h1":{"s":"BGS","l":"অধ্যায় ১১: অর্থনৈতিক ব্যবস্থা (অর্ধেক ১)"},"passage-4":{"s":"English","l":"Seen Passage 4 (U-16, Graffiti): Graffiti's potency lies in its subversive… disturbing the comfortable"},"eng-g-right-forms-of-verb":{"s":"English","l":"Right Forms of Verb"},"phy-5":{"s":"Physics","l":"অধ্যায় ৫: পদার্থের অবস্থা ও চাপ"},"b1pair-4":{"s":"Bangla 1st","l":"গদ্য: ফুলের বিবাহ + পদ্য: প্রাণ"},"bgs-11-h2":{"s":"BGS","l":"অধ্যায় ১১: অর্থনৈতিক ব্যবস্থা (অর্ধেক ২)"},"engw-story":{"s":"English","l":"Writing — Completing Story"},"math-8":{"s":"Math","l":"অধ্যায় ৮: বৃত্ত"},"chem-5":{"s":"Chemistry","l":"অধ্যায় ৫: রাসায়নিক বন্ধন"},"ict-2":{"s":"ICT","l":"অধ্যায় ২: কম্পিউটার রক্ষণাবেক্ষণ ও সাইবার নিরাপত্তা"},"bgs-14-h1":{"s":"BGS","l":"অধ্যায় ১৪: বাংলাদেশের সামাজিক পরিবর্তন (অর্ধেক ১)"},"passage-5":{"s":"English","l":"Seen Passage 5 (U-12, L-2(D)): Mainul Islam is a qualified… to be respectful of their roots"},"hm-10":{"s":"H.math","l":"অধ্যায় ১০: দ্বিপদী বিস্তৃতি"},"eng-g-changing-sentences":{"s":"English","l":"Changing Sentences"},"bio-4":{"s":"Biology","l":"অধ্যায় ৪: জীবনীশক্তি"},"bgs-14-h2":{"s":"BGS","l":"অধ্যায় ১৪: বাংলাদেশের সামাজিক পরিবর্তন (অর্ধেক ২)"},"engw-dialogue":{"s":"English","l":"Writing — Dialogue"},"islam-2-h1":{"s":"ধর্ম (ইসলাম)","l":"অধ্যায় ২: শরিয়তের উৎস (অর্ধেক ১)"},"math-11":{"s":"Math","l":"অধ্যায় ১১: বীজগাণিতিক অনুপাত ও সমানুপাত"},"b2g3-27-29":{"s":"Bangla 2nd","l":"পরিচ্ছেদ ২৭: বচন + পরিচ্ছেদ ২৮: বিভক্তি + পরিচ্ছেদ ২৯: ক্রিয়া-বিভক্তি"},"phy-7":{"s":"Physics","l":"অধ্যায় ৭: তরঙ্গ ও শব্দ"},"bgs-1-h1":{"s":"BGS","l":"অধ্যায় ১: পূর্ব বাংলার আন্দোলন ও জাতীয়তাবাদের উত্থান (অর্ধেক ১)"},"passage-6":{"s":"English","l":"Seen Passage 6 (U-15, L-2(B)): The Internet technology has helped… be shared with others"},"b1pair-5":{"s":"Bangla 1st","l":"গদ্য: প্রত্যুপকার + পদ্য: কপোতাক্ষ নদ"},"chem-6":{"s":"Chemistry","l":"অধ্যায় ৬: মোলের ধারণা ও রাসায়নিক গণনা"},"hm-11":{"s":"H.math","l":"অধ্যায় ১১: স্থানাঙ্ক জ্যামিতি"},"bgs-1-h2":{"s":"BGS","l":"অধ্যায় ১: পূর্ব বাংলার আন্দোলন ও জাতীয়তাবাদের উত্থান (অর্ধেক ২)"},"sl-d14-i0":{"s":"Revision","l":"সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও"},"sl-d14-i1":{"s":"BGS","l":"Revision: এই সপ্তাহের BGS অর্ধেক অধ্যায়গুলো রিভিশন"},"sl-d14-i2":{"s":"English","l":"English revision — এই সপ্তাহের Seen passage + writing রিভিশন"},"b1pair-6":{"s":"Bangla 1st","l":"গদ্য: নিরীহ বাঙালি + পদ্য: বন্দনা"},"math-12":{"s":"Math","l":"অধ্যায় ১২: দুই চলকবিশিষ্ট সরল সহসমীকরণ"},"eng-g-tag-questions":{"s":"English","l":"Tag Questions"},"bgs-2-h1":{"s":"BGS","l":"অধ্যায় ২: বাংলাদেশের স্বাধীনতা (অর্ধেক ১)"},"passage-7":{"s":"English","l":"Seen Passage 7 (U-4, L-5(B)): 26 March, our Independence… in other places in the country"},"bio-5":{"s":"Biology","l":"অধ্যায় ৫: খাদ্য, পুষ্টি ও পরিপাক"},"phy-8":{"s":"Physics","l":"অধ্যায় ৮: আলোর প্রতিফলন"},"b2g3-30-32":{"s":"Bangla 2nd","l":"পরিচ্ছেদ ৩০: ক্রিয়ার কাল + পরিচ্ছেদ ৩১: বাক্যের অংশ ও শ্রেণিবিভাগ + পরিচ্ছেদ ৩২: বাক্যের বর্গ"},"bgs-2-h2":{"s":"BGS","l":"অধ্যায় ২: বাংলাদেশের স্বাধীনতা (অর্ধেক ২)"},"islam-2-h2":{"s":"ধর্ম (ইসলাম)","l":"অধ্যায় ২: শরিয়তের উৎস (অর্ধেক ২)"},"chem-7":{"s":"Chemistry","l":"অধ্যায় ৭: রাসায়নিক বিক্রিয়া"},"b1pair-7":{"s":"Bangla 1st","l":"গদ্য: পল্লিসাহিত্য + পদ্য: জীবন বিনিময়"},"math-14":{"s":"Math","l":"অধ্যায় ১৪: অনুপাত, সদৃশতা ও প্রতিসমতা"},"bgs-4-h1":{"s":"BGS","l":"অধ্যায় ৪: বাংলাদেশের ভূ-প্রকৃতি ও জলবায়ু (অর্ধেক ১)"},"passage-8":{"s":"English","l":"Seen Passage 8 (U-6, L-3(B)): The Maldives is famous as a… cut their carbon emissions"},"hm-12":{"s":"H.math","l":"অধ্যায় ১২: সমতলীয় ভেক্টর"},"eng-g-suffixes-and-prefixes":{"s":"English","l":"Suffixes and Prefixes"},"bio-6":{"s":"Biology","l":"অধ্যায় ৬: জীবে পরিবহণ"},"bgs-4-h2":{"s":"BGS","l":"অধ্যায় ৪: বাংলাদেশের ভূ-প্রকৃতি ও জলবায়ু (অর্ধেক ২)"},"ict-3":{"s":"ICT","l":"অধ্যায় ৩: ইন্টারনেট ও ওয়েব পরিচিতি"},"phy-10":{"s":"Physics","l":"অধ্যায় ১০: স্থির বিদ্যুৎ"},"math-15":{"s":"Math","l":"অধ্যায় ১৫: ক্ষেত্রফল সম্পর্কিত উপপাদ্য ও সম্পাদ্য"},"bgs-6-h1":{"s":"BGS","l":"অধ্যায় ৬: রাষ্ট্র, নাগরিকতা ও আইন (অর্ধেক ১)"},"passage-9":{"s":"English","l":"Seen Passage 9 (U-6, L-5(A)): Mother Teresa was moved… lives on in our mind"},"b1pair-8":{"s":"Bangla 1st","l":"গদ্য: আম-আঁটির ভেঁপু + পদ্য: যাব আমি তোমার দেশে"},"chem-11":{"s":"Chemistry","l":"অধ্যায় ১১: খনিজ সম্পদ: জীবাশ্ম"},"b2g3-33-35":{"s":"Bangla 2nd","l":"পরিচ্ছেদ ৩৩: উদ্দেশ্য ও বিধেয় + পরিচ্ছেদ ৩৪: সরল, জটিল ও যৌগিক বাক্য + পরিচ্ছেদ ৩৫: কারক"},"bgs-6-h2":{"s":"BGS","l":"অধ্যায় ৬: রাষ্ট্র, নাগরিকতা ও আইন (অর্ধেক ২)"},"islam-3-h1":{"s":"ধর্ম (ইসলাম)","l":"অধ্যায় ৩: ইবাদত (অর্ধেক ১)"},"sl-d21-i0":{"s":"Revision","l":"সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও"},"sl-d21-i1":{"s":"BGS","l":"Revision: এই সপ্তাহের BGS অর্ধেক অধ্যায়গুলো রিভিশন"},"sl-d21-i2":{"s":"English","l":"English revision — এই সপ্তাহের Seen passage + writing রিভিশন"},"hm-14":{"s":"H.math","l":"অধ্যায় ১৪: সম্ভাবনা"},"bio-7":{"s":"Biology","l":"অধ্যায় ৭: গ্যাসীয় বিনিময়"},"eng-g-preposition":{"s":"English","l":"Preposition"},"bgs-8-h1":{"s":"BGS","l":"অধ্যায় ৮: গণতন্ত্র ও নির্বাচন ব্যবস্থা (অর্ধেক ১)"},"passage-10":{"s":"English","l":"Seen Passage 10 (U-10, L-4(B)): Zahir Raihan was one of the… see his dream come true"},"math-16":{"s":"Math","l":"অধ্যায় ১৬: পরিমিতি"},"b1pair-9":{"s":"Bangla 1st","l":"গদ্য: মানুষ মুহম্মদ (স.) + পদ্য: আমার দেশ"},"phy-11":{"s":"Physics","l":"অধ্যায় ১১: চল বিদ্যুৎ"},"bgs-8-h2":{"s":"BGS","l":"অধ্যায় ৮: গণতন্ত্র ও নির্বাচন ব্যবস্থা (অর্ধেক ২)"},"hm-1":{"s":"H.math","l":"অধ্যায় ১: সেট ও ফাংশন"},"eng-g-connectors/linking-words":{"s":"English","l":"Connectors/Linking Words"},"bio-8":{"s":"Biology","l":"অধ্যায় ৮: রেচন প্রক্রিয়া"},"bgs-9-h1":{"s":"BGS","l":"অধ্যায় ৯: জাতিসংঘ ও বাংলাদেশ (অর্ধেক ১)"},"passage-11":{"s":"English","l":"Seen Passage 11 (U-5, L-5(D)): Today there are many jobs… how we can learn English"},"chem-1":{"s":"Chemistry","l":"অধ্যায় ১: রসায়নের ধারণা"},"b2g3-36-38":{"s":"Bangla 2nd","l":"পরিচ্ছেদ ৩৬: বাচ্য + পরিচ্ছেদ ৩৭: উক্তি + পরিচ্ছেদ ৩৮: যতিচিহ্ন"},"b1pair-10":{"s":"Bangla 1st","l":"গদ্য: নিমগাছ + পদ্য: বৃষ্টি"},"bgs-9-h2":{"s":"BGS","l":"অধ্যায় ৯: জাতিসংঘ ও বাংলাদেশ (অর্ধেক ২)"},"islam-3-h2":{"s":"ধর্ম (ইসলাম)","l":"অধ্যায় ৩: ইবাদত (অর্ধেক ২)"},"ict-4":{"s":"ICT","l":"অধ্যায় ৪: আমার লেখালেখি ও হিসাব"},"math-2":{"s":"Math","l":"অধ্যায় ২: সেট ও ফাংশন"},"phy-1":{"s":"Physics","l":"অধ্যায় ১: ভৌত রাশি এবং তাদের পরিমাপ"},"bgs-10-h1":{"s":"BGS","l":"অধ্যায় ১০: টেকসই উন্নয়ন অভীষ্ট (অর্ধেক ১)"},"passage-12":{"s":"English","l":"Seen Passage 12 (U-13, L-1(B)): Loneliness is a universal emotion… you don't feel lonely"},"hm-3":{"s":"H.math","l":"অধ্যায় ৩: জ্যামিতি"},"bio-9":{"s":"Biology","l":"অধ্যায় ৯: দৃঢ়তা প্রদান ও চলন"},"eng-g-punctuation-and-capitalization":{"s":"English","l":"Punctuation and Capitalization"},"bgs-10-h2":{"s":"BGS","l":"অধ্যায় ১০: টেকসই উন্নয়ন অভীষ্ট (অর্ধেক ২)"},"sl-d28-i0":{"s":"Revision","l":"সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও"},"sl-d28-i1":{"s":"BGS","l":"Revision: এই সপ্তাহের BGS অর্ধেক অধ্যায়গুলো রিভিশন"},"sl-d28-i2":{"s":"English","l":"English revision — এই সপ্তাহের Seen passage + writing রিভিশন"},"math-1":{"s":"Math","l":"অধ্যায় ১: বাস্তব সংখ্যা"},"b1pair-11":{"s":"Bangla 1st","l":"গদ্য: উপেক্ষিত শক্তির উদ্বোধন + পদ্য: সেদিন এই মাঠ"},"chem-2":{"s":"Chemistry","l":"অধ্যায় ২: পদার্থের অবস্থা"},"bgs-12-h1":{"s":"BGS","l":"অধ্যায় ১২: বাংলাদেশের অর্থনীতি (অর্ধেক ১)"},"passage-13":{"s":"English","l":"Seen Passage 13 (U-2, L-1(A)): Meherjan lives in a slum on the… towns and villages every year"},"phy-3":{"s":"Physics","l":"অধ্যায় ৩: বল"},"b2g3-39-41":{"s":"Bangla 2nd","l":"পরিচ্ছেদ ৩৯: বাগর্থ + পরিচ্ছেদ ৪০: বাগধারা + পরিচ্ছেদ ৪১: প্রতিশব্দ"},"math-3":{"s":"Math","l":"অধ্যায় ৩: বীজগাণিতিক রাশি"},"bgs-12-h2":{"s":"BGS","l":"অধ্যায় ১২: বাংলাদেশের অর্থনীতি (অর্ধেক ২)"},"islam-4-h1":{"s":"ধর্ম (ইসলাম)","l":"অধ্যায় ৪: আখলাক (অর্ধেক ১)"},"b1pair-12":{"s":"Bangla 1st","l":"গদ্য: প্রবাস বন্ধু + পদ্য: আমি কোনো আগন্তুক নই"},"hm-4":{"s":"H.math","l":"অধ্যায় ৪: জ্যামিতিক অঙ্কন"},"bgs-13-h1":{"s":"BGS","l":"অধ্যায় ১৩: পরিবার কাঠামো ও সামাজিকীকরণ (অর্ধেক ১)"},"passage-14":{"s":"English","l":"Seen Passage 14 (U-3, L-3(A)): Traditional childhood pastimes… outside the classroom"},"bio-10":{"s":"Biology","l":"অধ্যায় ১০: সমন্বয়"},"chem-8":{"s":"Chemistry","l":"অধ্যায় ৮: রসায়ন ও শক্তি"},"ict-5":{"s":"ICT","l":"অধ্যায় ৫: মাল্টিমিডিয়া ও গ্রাফিক্স"},"bgs-13-h2":{"s":"BGS","l":"অধ্যায় ১৩: পরিবার কাঠামো ও সামাজিকীকরণ (অর্ধেক ২)"},"phy-6":{"s":"Physics","l":"অধ্যায় ৬: বস্তুর ওপর তাপের প্রভাব"},"math-7":{"s":"Math","l":"অধ্যায় ৭: ব্যবহারিক জ্যামিতি"},"b1pair-13":{"s":"Bangla 1st","l":"গদ্য: মমতাদি + পদ্য: রানার"},"bgs-15-h1":{"s":"BGS","l":"অধ্যায় ১৫: সামাজিক সমস্যা ও প্রতিকার (অর্ধেক ১)"},"passage-15":{"s":"English","l":"Seen Passage 15 (U-4, L-3(B)): 21 February is a memorable day… movement of Bangladesh"},"hm-5":{"s":"H.math","l":"অধ্যায় ৫: সমীকরণ"},"bio-11":{"s":"Biology","l":"অধ্যায় ১১: জীবের প্রজনন"},"bgs-15-h2":{"s":"BGS","l":"অধ্যায় ১৫: সামাজিক সমস্যা ও প্রতিকার (অর্ধেক ২)"},"islam-4-h2":{"s":"ধর্ম (ইসলাম)","l":"অধ্যায় ৪: আখলাক (অর্ধেক ২)"},"sl-d35-i0":{"s":"Revision","l":"সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও"},"bgs-3":{"s":"BGS","l":"অধ্যায় ৩: সৌরজগৎ ও ভূমণ্ডল"},"bgs-5":{"s":"BGS","l":"অধ্যায় ৫: নদ-নদী ও প্রাকৃতিক সম্পদ"},"sl-d35-i3":{"s":"English","l":"English revision — এই সপ্তাহের Seen passage + writing রিভিশন"},"b2g3-42-43":{"s":"Bangla 2nd","l":"পরিচ্ছেদ ৪২: বিপরীত শব্দ + পরিচ্ছেদ ৪৩: শব্দজোড়"},"chem-9":{"s":"Chemistry","l":"অধ্যায় ৯: এসিড-ক্ষারক সমতা"},"math-9":{"s":"Math","l":"অধ্যায় ৯: ত্রিকোণমিতিক অনুপাত"},"bgs-7":{"s":"BGS","l":"অধ্যায় ৭: সরকারের বিভিন্ন অঙ্গ"},"bgs-11":{"s":"BGS","l":"অধ্যায় ১১: অর্থনৈতিক ব্যবস্থা"},"passage-16":{"s":"English","l":"Seen Passage 16 (U-2, L-3(B)): Bangladesh is now in the grip… soil erosion and pollution"},"b1pair-14":{"s":"Bangla 1st","l":"গদ্য: একুশের গল্প + পদ্য: তোমাকে পাওয়ার জন্যে হে স্বাধীনতা"},"phy-9":{"s":"Physics","l":"অধ্যায় ৯: আলোর প্রতিসরণ"},"bgs-14":{"s":"BGS","l":"অধ্যায় ১৪: বাংলাদেশের সামাজিক পরিবর্তন"},"bgs-1":{"s":"BGS","l":"অধ্যায় ১: পূর্ব বাংলার আন্দোলন ও জাতীয়তাবাদের উত্থান"},"hm-6":{"s":"H.math","l":"অধ্যায় ৬: অসমতা"},"bio-12":{"s":"Biology","l":"অধ্যায় ১২: জীবের বংশগতি ও বিবর্তন"},"b2n3-44-46":{"s":"Bangla 2nd","l":"পরিচ্ছেদ ৪৪: অনুচ্ছেদ + পরিচ্ছেদ ৪৫: সারাংশ ও সারমর্ম + পরিচ্ছেদ ৪৬: ভাব-সম্প্রসারণ"},"bgs-2":{"s":"BGS","l":"অধ্যায় ২: বাংলাদেশের স্বাধীনতা"},"bgs-4":{"s":"BGS","l":"অধ্যায় ৪: বাংলাদেশের ভূ-প্রকৃতি ও জলবায়ু"},"passage-17":{"s":"English","l":"Seen Passage 17 (U-2, L-5(B)): Everyone must play a part in… to make new ones"},"math-10":{"s":"Math","l":"অধ্যায় ১০: দূরত্ব ও উচ্চতা"},"b1pair-15":{"s":"Bangla 1st","l":"গদ্য: আমাদের নতুন গৌরবগাথা + পদ্য: বোশেখ"},"chem-10":{"s":"Chemistry","l":"অধ্যায় ১০: খনিজ সম্পদ: ধাতু-অধাতু"},"bgs-6":{"s":"BGS","l":"অধ্যায় ৬: রাষ্ট্র, নাগরিকতা ও আইন"},"islam-5-h1":{"s":"ধর্ম (ইসলাম)","l":"অধ্যায় ৫: আদর্শ জীবনচরিত (অর্ধেক ১)"},"ict-6":{"s":"ICT","l":"অধ্যায় ৬: প্রোগ্রামিংয়ের মাধ্যমে সমস্যার সমাধান"},"phy-12":{"s":"Physics","l":"অধ্যায় ১২: বিদ্যুতের চৌম্বক ক্রিয়া"},"hm-7":{"s":"H.math","l":"অধ্যায় ৭: অসীম ধারা"},"bgs-8":{"s":"BGS","l":"অধ্যায় ৮: গণতন্ত্র ও নির্বাচন ব্যবস্থা"},"passage-18":{"s":"English","l":"Seen Passage 18 (U-3, L-2(B)): May Day or International Workers'… better pay and better lives"},"bio-13":{"s":"Biology","l":"অধ্যায় ১৩: জীবের পরিবেশ"},"math-13":{"s":"Math","l":"অধ্যায় ১৩: সসীম ধারা"},"bgs-9":{"s":"BGS","l":"অধ্যায় ৯: জাতিসংঘ ও বাংলাদেশ"},"sl-d42-i0":{"s":"Revision","l":"সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও"},"bgs-10":{"s":"BGS","l":"অধ্যায় ১০: টেকসই উন্নয়ন অভীষ্ট"},"sl-d42-i2":{"s":"English","l":"English revision — এই সপ্তাহের Seen passage + writing রিভিশন"},"b1s-উপন্যাস: ১৯৭১":{"s":"Bangla 1st","l":"উপন্যাস: ১৯৭১"},"chem-12":{"s":"Chemistry","l":"অধ্যায় ১২: আমাদের জীবনে রসায়ন"},"b2n3-47-49":{"s":"Bangla 2nd","l":"পরিচ্ছেদ ৪৭: চিঠিপত্র + পরিচ্ছেদ ৪৮: সংবাদ প্রতিবেদন + পরিচ্ছেদ ৪৯: প্রবন্ধ"},"bgs-12":{"s":"BGS","l":"অধ্যায় ১২: বাংলাদেশের অর্থনীতি"},"passage-19":{"s":"English","l":"Seen Passage 19 (U-4, L-9(B)): Pahela Boishakh, is the first… unity for the whole nation"},"phy-13":{"s":"Physics","l":"অধ্যায় ১৩: তেজস্ক্রিয়তা ও ইলেকট্রনিক্স"},"hm-13":{"s":"H.math","l":"অধ্যায় ১৩: ঘন জ্যামিতি"},"bgs-13":{"s":"BGS","l":"অধ্যায় ১৩: পরিবার কাঠামো ও সামাজিকীকরণ"},"islam-5-h2":{"s":"ধর্ম (ইসলাম)","l":"অধ্যায় ৫: আদর্শ জীবনচরিত (অর্ধেক ২)"},"math-17":{"s":"Math","l":"অধ্যায় ১৭: পরিসংখ্যান"},"bio-14":{"s":"Biology","l":"অধ্যায় ১৪: জীবপ্রযুক্তি"},"b1s-নাটক: বহিপীর":{"s":"Bangla 1st","l":"নাটক: বহিপীর"},"bgs-15":{"s":"BGS","l":"অধ্যায় ১৫: সামাজিক সমস্যা ও প্রতিকার"},"passage-20":{"s":"English","l":"Seen Passage 20 (U-12, L-1(B)): Eid is the main religious… them feel empty and lost"},"b2r3-1-3":{"s":"Bangla 2nd","l":"Parichchhed 1: ভাষা ও বাংলা ভাষা + Parichchhed 2: বাংলা ব্যাকরণ + পরিচ্ছেদ ৩: বাংলা ভাষারীতি ও বিভাজন"},"b2r3-4-6":{"s":"Bangla 2nd","l":"পরিচ্ছেদ ৪: বাকযন্ত্র + পরিচ্ছেদ ৫: ধ্বনি ও বর্ণ + পরিচ্ছেদ ৬: স্বরধ্বনি"},"b2r3-7-9":{"s":"Bangla 2nd","l":"পরিচ্ছেদ ৭: ব্যঞ্জনধ্বনি + পরিচ্ছেদ ৮: বর্ণের উচ্চারণ + পরিচ্ছেদ ৯: শব্দ ও পদের গঠন"},"b2r3-10-12":{"s":"Bangla 2nd","l":"পরিচ্ছেদ ১০: উপসর্গ দিয়ে শব্দ গঠন + পরিচ্ছেদ ১১: প্রত্যয় দিয়ে শব্দ গঠন + পরিচ্ছেদ ১২: সমাস প্রক্রিয়ায় শব্দ গঠন"},"b2r3-13-15":{"s":"Bangla 2nd","l":"পরিচ্ছেদ ১৩: সন্ধি + পরিচ্ছেদ ১৪: শব্দদ্বিত্ব + পরিচ্ছেদ ১৫: নরবাচক ও নারীবাচক শব্দ"},"b2r3-16-18":{"s":"Bangla 2nd","l":"পরিচ্ছেদ ১৬: সংখ্যাবাচক শব্দ + পরিচ্ছেদ ১৭: শব্দের শ্রেণিবিভাগ + পরিচ্ছেদ ১৮: বিশেষ্য"},"passage-21":{"s":"English","l":"Seen Passage 21 (U-12, L-3(A)): Michael Madhusudan Dutt… Meghnad Badh Kabya"},"b2r3-19-20":{"s":"Bangla 2nd","l":"পরিচ্ছেদ ১৯: সর্বনাম + পরিচ্ছেদ ২০: বিশেষণ"},"sl-d49-i0":{"s":"Revision","l":"সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও"},"passage-22":{"s":"English","l":"Seen Passage 22 (U-14, L-2(B)): Along with the rain… as energy source too"},"sl-d50-i0":{"s":"Revision","l":"সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও"},"sl-d51-i0":{"s":"Revision","l":"সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও"},"passage-23":{"s":"English","l":"Seen Passage 23 (U-1, L-1): Ameen is seventeen when the… setting off, he hollers: \"I'm off, Ma.\""},"sl-d52-i0":{"s":"Revision","l":"সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও"},"sl-d53-i0":{"s":"Revision","l":"সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও"},"passage-24":{"s":"English","l":"Seen Passage 24 (U-3, L-1(G)): Hi, I'm Siyam. I'm from Magura… most favourite pastime"}},"days":[{"d":1,"rv":0,"ax":0,"r":[["Bangla 1st","গদ্য: অভাগীর স্বর্গ + পদ্য: ঝর্ণার গান","main","b1pair-1"],["Bangla 2nd","পরিচ্ছেদ ২১: ক্রিয়া + পরিচ্ছেদ ২২: ক্রিয়াবিশেষণ + পরিচ্ছেদ ২৩: অনুসর্গ","main","b2g3-21-23"],["Physics","অধ্যায় ২: গতি","main","phy-2"],["BGS","অধ্যায় ৩: সৌরজগৎ ও ভূমণ্ডল (অর্ধেক ১)","bgs","bgs-3-h1"],["English","Seen Passage 1 (U-14, L-2(B)): Countries of the world… hydroelectric energy","english","passage-1"]]},{"d":2,"rv":0,"ax":0,"r":[["Math","অধ্যায় ৪: সূচক ও লগারিদম","main","math-4"],["H.math","অধ্যায় ২: বীজগাণিতিক রাশি","main","hm-2"],["English 2nd","Gap Filling with Clues","main","eng-g-gap-filling-with-clues"],["BGS","অধ্যায় ৩: সৌরজগৎ ও ভূমণ্ডল (অর্ধেক ২)","bgs","bgs-3-h2"],["English","English practice (Writing only): Writing — Paragraph","english","engw-paragraph"],["ধর্ম (ইসলাম)","অধ্যায় ১: আকাইদ ও নৈতিক জীবন (অর্ধেক ১)","islam","islam-1-h1"]]},{"d":3,"rv":0,"ax":0,"r":[["Biology","অধ্যায় ১: জীবনপাঠ","main","bio-1"],["Chemistry","অধ্যায় ৩: পদার্থের গঠন","main","chem-3"],["ICT","অধ্যায় ১: তথ্য ও যোগাযোগ প্রযুক্তি ও আমাদের বাংলাদেশ","main","ict-1"],["BGS","অধ্যায় ৫: নদ-নদী ও প্রাকৃতিক সম্পদ (অর্ধেক ১)","bgs","bgs-5-h1"],["English","Seen Passage 2 (U-8, L-1(B)): 'Heritage' is what we inherit… architectural beauties of Bangladesh","english","passage-2"]]},{"d":4,"rv":0,"ax":0,"r":[["Math","অধ্যায় ৫: এক চলকবিশিষ্ট সমীকরণ","main","math-5"],["Bangla 1st","গদ্য: বই পড়া + পদ্য: ওমর ফারুক","main","b1pair-2"],["H.math","অধ্যায় ৮: ত্রিকোণমিতি","main","hm-8"],["BGS","অধ্যায় ৫: নদ-নদী ও প্রাকৃতিক সম্পদ (অর্ধেক ২)","bgs","bgs-5-h2"],["English","English practice (Writing only): Writing — E-mail/Letter/Application","english","engw-email"]]},{"d":5,"rv":0,"ax":0,"r":[["Biology","অধ্যায় ২: জীবকোষ ও টিস্যু","main","bio-2"],["English 2nd","Substitution Table","main","eng-g-substitution-table"],["Physics","অধ্যায় ৪: কাজ, ক্ষমতা ও শক্তি","main","phy-4"],["BGS","অধ্যায় ৭: সরকারের বিভিন্ন অঙ্গ (অর্ধেক ১)","bgs","bgs-7-h1"],["English","Seen Passage 3 (U-2, L-3(A)): Human being can neither change… dioxide when we clear forests","english","passage-3"]]},{"d":6,"rv":0,"ax":0,"r":[["Chemistry","অধ্যায় ৪: পর্যায় সারণি","main","chem-4"],["Bangla 1st","গদ্য: সুভা + পদ্য: অন্ধ বধূ","main","b1pair-3"],["Math","অধ্যায় ৬: রেখা, কোণ ও ত্রিভুজ","main","math-6"],["BGS","অধ্যায় ৭: সরকারের বিভিন্ন অঙ্গ (অর্ধেক ২)","bgs","bgs-7-h2"],["English","English practice (Writing only): Writing — Short Composition","english","engw-composition"],["ধর্ম (ইসলাম)","অধ্যায় ১: আকাইদ ও নৈতিক জীবন (অর্ধেক ২)","islam","islam-1-h2"]]},{"d":7,"rv":1,"ax":0,"r":[["Revision","সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও","revision","sl-d7-i0"],["BGS","Revision: এই সপ্তাহের BGS অর্ধেক অধ্যায়গুলো রিভিশন","bgs","sl-d7-i1"],["English","English revision — এই সপ্তাহের Seen passage + writing রিভিশন","english","sl-d7-i2"]]},{"d":8,"rv":0,"ax":0,"r":[["Bangla 2nd","পরিচ্ছেদ ২৪: যোজক + পরিচ্ছেদ ২৫: আবেগ + পরিচ্ছেদ ২৬: নির্দেশক","main","b2g3-24-26"],["H.math","অধ্যায় ৯: সূচকীয় ও লগারিদমীয় ফাংশন","main","hm-9"],["Biology","অধ্যায় ৩: কোষ বিভাজন","main","bio-3"],["BGS","অধ্যায় ১১: অর্থনৈতিক ব্যবস্থা (অর্ধেক ১)","bgs","bgs-11-h1"],["English","Seen Passage 4 (U-16, Graffiti): Graffiti's potency lies in its subversive… disturbing the comfortable","english","passage-4"]]},{"d":9,"rv":0,"ax":0,"r":[["English 2nd","Right Forms of Verb","main","eng-g-right-forms-of-verb"],["Physics","অধ্যায় ৫: পদার্থের অবস্থা ও চাপ","main","phy-5"],["Bangla 1st","গদ্য: ফুলের বিবাহ + পদ্য: প্রাণ","main","b1pair-4"],["BGS","অধ্যায় ১১: অর্থনৈতিক ব্যবস্থা (অর্ধেক ২)","bgs","bgs-11-h2"],["English","English practice (Writing only): Writing — Completing Story","english","engw-story"]]},{"d":10,"rv":0,"ax":0,"r":[["Math","অধ্যায় ৮: বৃত্ত","main","math-8"],["Chemistry","অধ্যায় ৫: রাসায়নিক বন্ধন","main","chem-5"],["ICT","অধ্যায় ২: কম্পিউটার রক্ষণাবেক্ষণ ও সাইবার নিরাপত্তা","main","ict-2"],["BGS","অধ্যায় ১৪: বাংলাদেশের সামাজিক পরিবর্তন (অর্ধেক ১)","bgs","bgs-14-h1"],["English","Seen Passage 5 (U-12, L-2(D)): Mainul Islam is a qualified… to be respectful of their roots","english","passage-5"]]},{"d":11,"rv":0,"ax":0,"r":[["H.math","অধ্যায় ১০: দ্বিপদী বিস্তৃতি","main","hm-10"],["English 2nd","Changing Sentences","main","eng-g-changing-sentences"],["Biology","অধ্যায় ৪: জীবনীশক্তি","main","bio-4"],["BGS","অধ্যায় ১৪: বাংলাদেশের সামাজিক পরিবর্তন (অর্ধেক ২)","bgs","bgs-14-h2"],["English","English practice (Writing only): Writing — Dialogue","english","engw-dialogue"],["ধর্ম (ইসলাম)","অধ্যায় ২: শরিয়তের উৎস (অর্ধেক ১)","islam","islam-2-h1"]]},{"d":12,"rv":0,"ax":0,"r":[["Math","অধ্যায় ১১: বীজগাণিতিক অনুপাত ও সমানুপাত","main","math-11"],["Bangla 2nd","পরিচ্ছেদ ২৭: বচন + পরিচ্ছেদ ২৮: বিভক্তি + পরিচ্ছেদ ২৯: ক্রিয়া-বিভক্তি","main","b2g3-27-29"],["Physics","অধ্যায় ৭: তরঙ্গ ও শব্দ","main","phy-7"],["BGS","অধ্যায় ১: পূর্ব বাংলার আন্দোলন ও জাতীয়তাবাদের উত্থান (অর্ধেক ১)","bgs","bgs-1-h1"],["English","Seen Passage 6 (U-15, L-2(B)): The Internet technology has helped… be shared with others","english","passage-6"]]},{"d":13,"rv":0,"ax":0,"r":[["Bangla 1st","গদ্য: প্রত্যুপকার + পদ্য: কপোতাক্ষ নদ","main","b1pair-5"],["Chemistry","অধ্যায় ৬: মোলের ধারণা ও রাসায়নিক গণনা","main","chem-6"],["H.math","অধ্যায় ১১: স্থানাঙ্ক জ্যামিতি","main","hm-11"],["BGS","অধ্যায় ১: পূর্ব বাংলার আন্দোলন ও জাতীয়তাবাদের উত্থান (অর্ধেক ২)","bgs","bgs-1-h2"],["English","English practice (Writing only): Writing — Paragraph","english","engw-paragraph"]]},{"d":14,"rv":1,"ax":0,"r":[["Revision","সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও","revision","sl-d14-i0"],["BGS","Revision: এই সপ্তাহের BGS অর্ধেক অধ্যায়গুলো রিভিশন","bgs","sl-d14-i1"],["English","English revision — এই সপ্তাহের Seen passage + writing রিভিশন","english","sl-d14-i2"]]},{"d":15,"rv":0,"ax":0,"r":[["Bangla 1st","গদ্য: নিরীহ বাঙালি + পদ্য: বন্দনা","main","b1pair-6"],["Math","অধ্যায় ১২: দুই চলকবিশিষ্ট সরল সহসমীকরণ","main","math-12"],["English 2nd","Tag Questions","main","eng-g-tag-questions"],["BGS","অধ্যায় ২: বাংলাদেশের স্বাধীনতা (অর্ধেক ১)","bgs","bgs-2-h1"],["English","Seen Passage 7 (U-4, L-5(B)): 26 March, our Independence… in other places in the country","english","passage-7"]]},{"d":16,"rv":0,"ax":0,"r":[["Biology","অধ্যায় ৫: খাদ্য, পুষ্টি ও পরিপাক","main","bio-5"],["Physics","অধ্যায় ৮: আলোর প্রতিফলন","main","phy-8"],["Bangla 2nd","পরিচ্ছেদ ৩০: ক্রিয়ার কাল + পরিচ্ছেদ ৩১: বাক্যের অংশ ও শ্রেণিবিভাগ + পরিচ্ছেদ ৩২: বাক্যের বর্গ","main","b2g3-30-32"],["BGS","অধ্যায় ২: বাংলাদেশের স্বাধীনতা (অর্ধেক ২)","bgs","bgs-2-h2"],["English","English practice (Writing only): Writing — E-mail/Letter/Application","english","engw-email"],["ধর্ম (ইসলাম)","অধ্যায় ২: শরিয়তের উৎস (অর্ধেক ২)","islam","islam-2-h2"]]},{"d":17,"rv":0,"ax":0,"r":[["Chemistry","অধ্যায় ৭: রাসায়নিক বিক্রিয়া","main","chem-7"],["Bangla 1st","গদ্য: পল্লিসাহিত্য + পদ্য: জীবন বিনিময়","main","b1pair-7"],["Math","অধ্যায় ১৪: অনুপাত, সদৃশতা ও প্রতিসমতা","main","math-14"],["BGS","অধ্যায় ৪: বাংলাদেশের ভূ-প্রকৃতি ও জলবায়ু (অর্ধেক ১)","bgs","bgs-4-h1"],["English","Seen Passage 8 (U-6, L-3(B)): The Maldives is famous as a… cut their carbon emissions","english","passage-8"]]},{"d":18,"rv":0,"ax":0,"r":[["H.math","অধ্যায় ১২: সমতলীয় ভেক্টর","main","hm-12"],["English 2nd","Suffixes and Prefixes","main","eng-g-suffixes-and-prefixes"],["Biology","অধ্যায় ৬: জীবে পরিবহণ","main","bio-6"],["BGS","অধ্যায় ৪: বাংলাদেশের ভূ-প্রকৃতি ও জলবায়ু (অর্ধেক ২)","bgs","bgs-4-h2"],["English","English practice (Writing only): Writing — Short Composition","english","engw-composition"]]},{"d":19,"rv":0,"ax":0,"r":[["ICT","অধ্যায় ৩: ইন্টারনেট ও ওয়েব পরিচিতি","main","ict-3"],["Physics","অধ্যায় ১০: স্থির বিদ্যুৎ","main","phy-10"],["Math","অধ্যায় ১৫: ক্ষেত্রফল সম্পর্কিত উপপাদ্য ও সম্পাদ্য","main","math-15"],["BGS","অধ্যায় ৬: রাষ্ট্র, নাগরিকতা ও আইন (অর্ধেক ১)","bgs","bgs-6-h1"],["English","Seen Passage 9 (U-6, L-5(A)): Mother Teresa was moved… lives on in our mind","english","passage-9"]]},{"d":20,"rv":0,"ax":0,"r":[["Bangla 1st","গদ্য: আম-আঁটির ভেঁপু + পদ্য: যাব আমি তোমার দেশে","main","b1pair-8"],["Chemistry","অধ্যায় ১১: খনিজ সম্পদ: জীবাশ্ম","main","chem-11"],["Bangla 2nd","পরিচ্ছেদ ৩৩: উদ্দেশ্য ও বিধেয় + পরিচ্ছেদ ৩৪: সরল, জটিল ও যৌগিক বাক্য + পরিচ্ছেদ ৩৫: কারক","main","b2g3-33-35"],["BGS","অধ্যায় ৬: রাষ্ট্র, নাগরিকতা ও আইন (অর্ধেক ২)","bgs","bgs-6-h2"],["English","English practice (Writing only): Writing — Completing Story","english","engw-story"],["ধর্ম (ইসলাম)","অধ্যায় ৩: ইবাদত (অর্ধেক ১)","islam","islam-3-h1"]]},{"d":21,"rv":1,"ax":0,"r":[["Revision","সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও","revision","sl-d21-i0"],["BGS","Revision: এই সপ্তাহের BGS অর্ধেক অধ্যায়গুলো রিভিশন","bgs","sl-d21-i1"],["English","English revision — এই সপ্তাহের Seen passage + writing রিভিশন","english","sl-d21-i2"]]},{"d":22,"rv":0,"ax":0,"r":[["H.math","অধ্যায় ১৪: সম্ভাবনা","main","hm-14"],["Biology","অধ্যায় ৭: গ্যাসীয় বিনিময়","main","bio-7"],["English 2nd","Preposition","main","eng-g-preposition"],["BGS","অধ্যায় ৮: গণতন্ত্র ও নির্বাচন ব্যবস্থা (অর্ধেক ১)","bgs","bgs-8-h1"],["English","Seen Passage 10 (U-10, L-4(B)): Zahir Raihan was one of the… see his dream come true","english","passage-10"]]},{"d":23,"rv":0,"ax":0,"r":[["Math","অধ্যায় ১৬: পরিমিতি","main","math-16"],["Bangla 1st","গদ্য: মানুষ মুহম্মদ (স.) + পদ্য: আমার দেশ","main","b1pair-9"],["Physics","অধ্যায় ১১: চল বিদ্যুৎ","main","phy-11"],["BGS","অধ্যায় ৮: গণতন্ত্র ও নির্বাচন ব্যবস্থা (অর্ধেক ২)","bgs","bgs-8-h2"],["English","English practice (Writing only): Writing — Dialogue","english","engw-dialogue"]]},{"d":24,"rv":0,"ax":0,"r":[["H.math","অধ্যায় ১: সেট ও ফাংশন","main","hm-1"],["English 2nd","Connectors/Linking Words","main","eng-g-connectors/linking-words"],["Biology","অধ্যায় ৮: রেচন প্রক্রিয়া","main","bio-8"],["BGS","অধ্যায় ৯: জাতিসংঘ ও বাংলাদেশ (অর্ধেক ১)","bgs","bgs-9-h1"],["English","Seen Passage 11 (U-5, L-5(D)): Today there are many jobs… how we can learn English","english","passage-11"]]},{"d":25,"rv":0,"ax":0,"r":[["Chemistry","অধ্যায় ১: রসায়নের ধারণা","main","chem-1"],["Bangla 2nd","পরিচ্ছেদ ৩৬: বাচ্য + পরিচ্ছেদ ৩৭: উক্তি + পরিচ্ছেদ ৩৮: যতিচিহ্ন","main","b2g3-36-38"],["Bangla 1st","গদ্য: নিমগাছ + পদ্য: বৃষ্টি","main","b1pair-10"],["BGS","অধ্যায় ৯: জাতিসংঘ ও বাংলাদেশ (অর্ধেক ২)","bgs","bgs-9-h2"],["English","English practice (Writing only): Writing — Paragraph","english","engw-paragraph"],["ধর্ম (ইসলাম)","অধ্যায় ৩: ইবাদত (অর্ধেক ২)","islam","islam-3-h2"]]},{"d":26,"rv":0,"ax":0,"r":[["ICT","অধ্যায় ৪: আমার লেখালেখি ও হিসাব","main","ict-4"],["Math","অধ্যায় ২: সেট ও ফাংশন","main","math-2"],["Physics","অধ্যায় ১: ভৌত রাশি এবং তাদের পরিমাপ","main","phy-1"],["BGS","অধ্যায় ১০: টেকসই উন্নয়ন অভীষ্ট (অর্ধেক ১)","bgs","bgs-10-h1"],["English","Seen Passage 12 (U-13, L-1(B)): Loneliness is a universal emotion… you don't feel lonely","english","passage-12"]]},{"d":27,"rv":0,"ax":0,"r":[["H.math","অধ্যায় ৩: জ্যামিতি","main","hm-3"],["Biology","অধ্যায় ৯: দৃঢ়তা প্রদান ও চলন","main","bio-9"],["English 2nd","Punctuation and Capitalization","main","eng-g-punctuation-and-capitalization"],["BGS","অধ্যায় ১০: টেকসই উন্নয়ন অভীষ্ট (অর্ধেক ২)","bgs","bgs-10-h2"],["English","English practice (Writing only): Writing — E-mail/Letter/Application","english","engw-email"]]},{"d":28,"rv":1,"ax":0,"r":[["Revision","সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও","revision","sl-d28-i0"],["BGS","Revision: এই সপ্তাহের BGS অর্ধেক অধ্যায়গুলো রিভিশন","bgs","sl-d28-i1"],["English","English revision — এই সপ্তাহের Seen passage + writing রিভিশন","english","sl-d28-i2"]]},{"d":29,"rv":0,"ax":0,"r":[["Math","অধ্যায় ১: বাস্তব সংখ্যা","main","math-1"],["Bangla 1st","গদ্য: উপেক্ষিত শক্তির উদ্বোধন + পদ্য: সেদিন এই মাঠ","main","b1pair-11"],["Chemistry","অধ্যায় ২: পদার্থের অবস্থা","main","chem-2"],["BGS","অধ্যায় ১২: বাংলাদেশের অর্থনীতি (অর্ধেক ১)","bgs","bgs-12-h1"],["English","Seen Passage 13 (U-2, L-1(A)): Meherjan lives in a slum on the… towns and villages every year","english","passage-13"]]},{"d":30,"rv":0,"ax":0,"r":[["Physics","অধ্যায় ৩: বল","main","phy-3"],["Bangla 2nd","পরিচ্ছেদ ৩৯: বাগর্থ + পরিচ্ছেদ ৪০: বাগধারা + পরিচ্ছেদ ৪১: প্রতিশব্দ","main","b2g3-39-41"],["Math","অধ্যায় ৩: বীজগাণিতিক রাশি","main","math-3"],["BGS","অধ্যায় ১২: বাংলাদেশের অর্থনীতি (অর্ধেক ২)","bgs","bgs-12-h2"],["English","English practice (Writing only): Writing — Short Composition","english","engw-composition"],["ধর্ম (ইসলাম)","অধ্যায় ৪: আখলাক (অর্ধেক ১)","islam","islam-4-h1"]]},{"d":31,"rv":0,"ax":0,"r":[["Bangla 1st","গদ্য: প্রবাস বন্ধু + পদ্য: আমি কোনো আগন্তুক নই","main","b1pair-12"],["H.math","অধ্যায় ৪: জ্যামিতিক অঙ্কন","main","hm-4"],["English 1st","Writing Paragraph","main","engw-paragraph"],["BGS","অধ্যায় ১৩: পরিবার কাঠামো ও সামাজিকীকরণ (অর্ধেক ১)","bgs","bgs-13-h1"],["English","Seen Passage 14 (U-3, L-3(A)): Traditional childhood pastimes… outside the classroom","english","passage-14"]]},{"d":32,"rv":0,"ax":0,"r":[["Biology","অধ্যায় ১০: সমন্বয়","main","bio-10"],["Chemistry","অধ্যায় ৮: রসায়ন ও শক্তি","main","chem-8"],["ICT","অধ্যায় ৫: মাল্টিমিডিয়া ও গ্রাফিক্স","main","ict-5"],["BGS","অধ্যায় ১৩: পরিবার কাঠামো ও সামাজিকীকরণ (অর্ধেক ২)","bgs","bgs-13-h2"],["English","English practice (Writing only): Writing — Completing Story","english","engw-story"]]},{"d":33,"rv":0,"ax":0,"r":[["Physics","অধ্যায় ৬: বস্তুর ওপর তাপের প্রভাব","main","phy-6"],["Math","অধ্যায় ৭: ব্যবহারিক জ্যামিতি","main","math-7"],["Bangla 1st","গদ্য: মমতাদি + পদ্য: রানার","main","b1pair-13"],["BGS","অধ্যায় ১৫: সামাজিক সমস্যা ও প্রতিকার (অর্ধেক ১)","bgs","bgs-15-h1"],["English","Seen Passage 15 (U-4, L-3(B)): 21 February is a memorable day… movement of Bangladesh","english","passage-15"]]},{"d":34,"rv":0,"ax":0,"r":[["H.math","অধ্যায় ৫: সমীকরণ","main","hm-5"],["English 1st","Writing E-mail/Letter/Application","main","engw-email"],["Biology","অধ্যায় ১১: জীবের প্রজনন","main","bio-11"],["BGS","অধ্যায় ১৫: সামাজিক সমস্যা ও প্রতিকার (অর্ধেক ২)","bgs","bgs-15-h2"],["English","English practice (Writing only): Writing — Dialogue","english","engw-dialogue"],["ধর্ম (ইসলাম)","অধ্যায় ৪: আখলাক (অর্ধেক ২)","islam","islam-4-h2"]]},{"d":35,"rv":1,"ax":0,"r":[["Revision","সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও","revision","sl-d35-i0"],["BGS","Revision: অধ্যায় ৩: সৌরজগৎ ও ভূমণ্ডল","bgs","bgs-3"],["BGS","Revision: অধ্যায় ৫: নদ-নদী ও প্রাকৃতিক সম্পদ","bgs","bgs-5"],["English","English revision — এই সপ্তাহের Seen passage + writing রিভিশন","english","sl-d35-i3"]]},{"d":36,"rv":0,"ax":0,"r":[["Bangla 2nd","পরিচ্ছেদ ৪২: বিপরীত শব্দ + পরিচ্ছেদ ৪৩: শব্দজোড়","main","b2g3-42-43"],["Chemistry","অধ্যায় ৯: এসিড-ক্ষারক সমতা","main","chem-9"],["Math","অধ্যায় ৯: ত্রিকোণমিতিক অনুপাত","main","math-9"],["BGS","Revision: অধ্যায় ৭: সরকারের বিভিন্ন অঙ্গ","bgs","bgs-7"],["BGS","Revision: অধ্যায় ১১: অর্থনৈতিক ব্যবস্থা","bgs","bgs-11"],["English","Seen Passage 16 (U-2, L-3(B)): Bangladesh is now in the grip… soil erosion and pollution","english","passage-16"]]},{"d":37,"rv":0,"ax":0,"r":[["Bangla 1st","গদ্য: একুশের গল্প + পদ্য: তোমাকে পাওয়ার জন্যে হে স্বাধীনতা","main","b1pair-14"],["Physics","অধ্যায় ৯: আলোর প্রতিসরণ","main","phy-9"],["English 1st","Writing Short Composition","main","engw-composition"],["BGS","Revision: অধ্যায় ১৪: বাংলাদেশের সামাজিক পরিবর্তন","bgs","bgs-14"],["BGS","Revision: অধ্যায় ১: পূর্ব বাংলার আন্দোলন ও জাতীয়তাবাদের উত্থান","bgs","bgs-1"],["English","English practice (Writing only): Writing — Paragraph","english","engw-paragraph"]]},{"d":38,"rv":0,"ax":0,"r":[["H.math","অধ্যায় ৬: অসমতা","main","hm-6"],["Biology","অধ্যায় ১২: জীবের বংশগতি ও বিবর্তন","main","bio-12"],["Bangla 2nd","পরিচ্ছেদ ৪৪: অনুচ্ছেদ + পরিচ্ছেদ ৪৫: সারাংশ ও সারমর্ম + পরিচ্ছেদ ৪৬: ভাব-সম্প্রসারণ","main","b2n3-44-46"],["BGS","Revision: অধ্যায় ২: বাংলাদেশের স্বাধীনতা","bgs","bgs-2"],["BGS","Revision: অধ্যায় ৪: বাংলাদেশের ভূ-প্রকৃতি ও জলবায়ু","bgs","bgs-4"],["English","Seen Passage 17 (U-2, L-5(B)): Everyone must play a part in… to make new ones","english","passage-17"]]},{"d":39,"rv":0,"ax":0,"r":[["Math","অধ্যায় ১০: দূরত্ব ও উচ্চতা","main","math-10"],["Bangla 1st","গদ্য: আমাদের নতুন গৌরবগাথা + পদ্য: বোশেখ","main","b1pair-15"],["Chemistry","অধ্যায় ১০: খনিজ সম্পদ: ধাতু-অধাতু","main","chem-10"],["BGS","Revision: অধ্যায় ৬: রাষ্ট্র, নাগরিকতা ও আইন","bgs","bgs-6"],["English","English practice (Writing only): Writing — E-mail/Letter/Application","english","engw-email"],["ধর্ম (ইসলাম)","অধ্যায় ৫: আদর্শ জীবনচরিত (অর্ধেক ১)","islam","islam-5-h1"]]},{"d":40,"rv":0,"ax":0,"r":[["ICT","অধ্যায় ৬: প্রোগ্রামিংয়ের মাধ্যমে সমস্যার সমাধান","main","ict-6"],["Physics","অধ্যায় ১২: বিদ্যুতের চৌম্বক ক্রিয়া","main","phy-12"],["H.math","অধ্যায় ৭: অসীম ধারা","main","hm-7"],["BGS","Revision: অধ্যায় ৮: গণতন্ত্র ও নির্বাচন ব্যবস্থা","bgs","bgs-8"],["English","Seen Passage 18 (U-3, L-2(B)): May Day or International Workers'… better pay and better lives","english","passage-18"]]},{"d":41,"rv":0,"ax":0,"r":[["Biology","অধ্যায় ১৩: জীবের পরিবেশ","main","bio-13"],["English 1st","Completing Story","main","engw-story"],["Math","অধ্যায় ১৩: সসীম ধারা","main","math-13"],["BGS","Revision: অধ্যায় ৯: জাতিসংঘ ও বাংলাদেশ","bgs","bgs-9"],["English","English practice (Writing only): Writing — Short Composition","english","engw-composition"]]},{"d":42,"rv":1,"ax":0,"r":[["Revision","সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও","revision","sl-d42-i0"],["BGS","Revision: অধ্যায় ১০: টেকসই উন্নয়ন অভীষ্ট","bgs","bgs-10"],["English","English revision — এই সপ্তাহের Seen passage + writing রিভিশন","english","sl-d42-i2"]]},{"d":43,"rv":0,"ax":0,"r":[["Bangla 1st","উপন্যাস: ১৯৭১","main","b1s-উপন্যাস: ১৯৭১"],["Chemistry","অধ্যায় ১২: আমাদের জীবনে রসায়ন","main","chem-12"],["Bangla 2nd","পরিচ্ছেদ ৪৭: চিঠিপত্র + পরিচ্ছেদ ৪৮: সংবাদ প্রতিবেদন + পরিচ্ছেদ ৪৯: প্রবন্ধ","main","b2n3-47-49"],["BGS","Revision: অধ্যায় ১২: বাংলাদেশের অর্থনীতি","bgs","bgs-12"],["English","Seen Passage 19 (U-4, L-9(B)): Pahela Boishakh, is the first… unity for the whole nation","english","passage-19"]]},{"d":44,"rv":0,"ax":0,"r":[["Physics","অধ্যায় ১৩: তেজস্ক্রিয়তা ও ইলেকট্রনিক্স","main","phy-13"],["H.math","অধ্যায় ১৩: ঘন জ্যামিতি","main","hm-13"],["English 1st","Writing Dialogue","main","engw-dialogue"],["BGS","Revision: অধ্যায় ১৩: পরিবার কাঠামো ও সামাজিকীকরণ","bgs","bgs-13"],["English","English practice (Writing only): Writing — Completing Story","english","engw-story"],["ধর্ম (ইসলাম)","অধ্যায় ৫: আদর্শ জীবনচরিত (অর্ধেক ২)","islam","islam-5-h2"]]},{"d":45,"rv":0,"ax":0,"r":[["Math","অধ্যায় ১৭: পরিসংখ্যান","main","math-17"],["Biology","অধ্যায় ১৪: জীবপ্রযুক্তি","main","bio-14"],["Bangla 1st","নাটক: বহিপীর","main","b1s-নাটক: বহিপীর"],["BGS","Revision: অধ্যায় ১৫: সামাজিক সমস্যা ও প্রতিকার","bgs","bgs-15"],["English","Seen Passage 20 (U-12, L-1(B)): Eid is the main religious… them feel empty and lost","english","passage-20"]]},{"d":46,"rv":0,"ax":1,"r":[["Bangla 2nd","Parichchhed 1: ভাষা ও বাংলা ভাষা + Parichchhed 2: বাংলা ব্যাকরণ + পরিচ্ছেদ ৩: বাংলা ভাষারীতি ও বিভাজন","appendix","b2r3-1-3"],["Bangla 2nd","পরিচ্ছেদ ৪: বাকযন্ত্র + পরিচ্ছেদ ৫: ধ্বনি ও বর্ণ + পরিচ্ছেদ ৬: স্বরধ্বনি","appendix","b2r3-4-6"],["Bangla 2nd","পরিচ্ছেদ ৭: ব্যঞ্জনধ্বনি + পরিচ্ছেদ ৮: বর্ণের উচ্চারণ + পরিচ্ছেদ ৯: শব্দ ও পদের গঠন","appendix","b2r3-7-9"],["English","English practice (Writing only): Writing — Dialogue","english","engw-dialogue"]]},{"d":47,"rv":0,"ax":1,"r":[["Bangla 2nd","পরিচ্ছেদ ১০: উপসর্গ দিয়ে শব্দ গঠন + পরিচ্ছেদ ১১: প্রত্যয় দিয়ে শব্দ গঠন + পরিচ্ছেদ ১২: সমাস প্রক্রিয়ায় শব্দ গঠন","appendix","b2r3-10-12"],["Bangla 2nd","পরিচ্ছেদ ১৩: সন্ধি + পরিচ্ছেদ ১৪: শব্দদ্বিত্ব + পরিচ্ছেদ ১৫: নরবাচক ও নারীবাচক শব্দ","appendix","b2r3-13-15"],["Bangla 2nd","পরিচ্ছেদ ১৬: সংখ্যাবাচক শব্দ + পরিচ্ছেদ ১৭: শব্দের শ্রেণিবিভাগ + পরিচ্ছেদ ১৮: বিশেষ্য","appendix","b2r3-16-18"],["English","Seen Passage 21 (U-12, L-3(A)): Michael Madhusudan Dutt… Meghnad Badh Kabya","english","passage-21"]]},{"d":48,"rv":0,"ax":1,"r":[["Bangla 2nd","পরিচ্ছেদ ১৯: সর্বনাম + পরিচ্ছেদ ২০: বিশেষণ","appendix","b2r3-19-20"],["English","English practice (Writing only): Writing — Paragraph","english","engw-paragraph"]]},{"d":49,"rv":1,"ax":1,"r":[["Revision","সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও","revision","sl-d49-i0"],["English","Seen Passage 22 (U-14, L-2(B)): Along with the rain… as energy source too","english","passage-22"]]},{"d":50,"rv":1,"ax":1,"r":[["Revision","সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও","revision","sl-d50-i0"],["English","English practice (Writing only): Writing — E-mail/Letter/Application","english","engw-email"]]},{"d":51,"rv":1,"ax":1,"r":[["Revision","সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও","revision","sl-d51-i0"],["English","Seen Passage 23 (U-1, L-1): Ameen is seventeen when the… setting off, he hollers: \"I'm off, Ma.\"","english","passage-23"]]},{"d":52,"rv":1,"ax":1,"r":[["Revision","সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও","revision","sl-d52-i0"],["English","English practice (Writing only): Writing — Short Composition","english","engw-composition"]]},{"d":53,"rv":1,"ax":1,"r":[["Revision","সারা সপ্তাহের পড়া রিভিশন দাও, এক্সাম দিয়ে নিজেকে যাচাই করো, ভুলগুলো ঠিক করে নাও","revision","sl-d53-i0"],["English","Seen Passage 24 (U-3, L-1(G)): Hi, I'm Siyam. I'm from Magura… most favourite pastime","english","passage-24"]]}]};
+
+'use strict';
+/* ============================================================
+   Mission Comeback — SSC 2027 routine tracker
+   Single-file app. SEED is generated from the official v3.2 PDF.
+   ============================================================ */
+
+const APP = {
+  key: 'mission-comeback-state-v1',
+  themeKey: 'mission-comeback-theme',
+  file: 'mission-progress.json',
+  version: '1.0',
+  title: 'Mission Comeback',
+  subtitle: 'SSC ২০২৭ • ৫৩ দিনের রুটিন • v' + (typeof SEED !== 'undefined' ? SEED.version.replace(/^v/, '') : '3.2'),
+};
+const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+const BN_MONTHS = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const BN_DAYS = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+const DAY_MS = 86400000;
+const STAGES = [['read','বই পড়া'],['basic','Basic'],['cq','CQ'],['mcq','MCQ'],['sq','SQ']];
+const STAGE_KEYS = STAGES.map(x => x[0]);
+const KIND_LABEL = {main:'MAIN', english:'EXTRA', bgs:'EXTRA', islam:'EXTRA', appendix:'EXTRA', revision:'রিভিশন'};
+const NOTE_TYPES = ['ভুল','সূত্র','গুরুত্বপূর্ণ','প্রশ্ন'];
+
+const COLORS = {
+  'Bangla 1st':'#e5484d', 'Bangla 2nd':'#f76b15', 'English':'#3e63dd',
+  'English 1st':'#2563eb', 'English 2nd':'#6e56cf', 'Math':'#12a594',
+  'H.math':'#0b8f7f', 'Physics':'#7c5cff', 'Chemistry':'#d6409f',
+  'Biology':'#30a46c', 'ICT':'#0ea5e9', 'BGS':'#d9a300', 'ধর্ম (ইসলাম)':'#8e4ec6',
+  'Revision':'#6b7280', 'অন্যান্য':'#8a93a6'
+};
+const SUBJECT_ORDER = ['Bangla 1st','Bangla 2nd','English','English 1st','English 2nd','Math','H.math','Physics','Chemistry','Biology','ICT','BGS','ধর্ম (ইসলাম)','Revision'];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const bn = v => String(v).replace(/\d/g, d => BN_DIGITS[d]);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const isoOf = d => d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+const parseISO = iso => { const [y,m,d] = String(iso).split('-').map(Number); return new Date(y, (m||1)-1, d||1); };
+const todayISO = () => isoOf(new Date());
+const addDays = (iso, n) => { const d = parseISO(iso); d.setDate(d.getDate()+n); return isoOf(d); };
+const daysBetween = (a,b) => Math.round((parseISO(b) - parseISO(a)) / DAY_MS);
+const clamp = (n,a,b) => Math.min(b, Math.max(a, n));
+const fmtDate = iso => { const d = parseISO(iso); return BN_DAYS[d.getDay()] + ', ' + bn(d.getDate()) + ' ' + BN_MONTHS[d.getMonth()] + ' ' + bn(d.getFullYear()); };
+const fmtShort = iso => { const d = parseISO(iso); return bn(d.getDate()) + ' ' + BN_MONTHS[d.getMonth()].slice(0,3); };
+const fmtClock = () => { const d = new Date(); return bn(pad(d.getHours())) + ':' + bn(pad(d.getMinutes())); };
+const fmtTime = ts => { if(!ts) return '—'; const d = new Date(ts); return bn(pad(d.getHours())) + ':' + bn(pad(d.getMinutes())); };
+const hms = sec => { sec = Math.max(0, Math.floor(sec||0)); return bn(pad(Math.floor(sec/3600))) + ':' + bn(pad(Math.floor(sec%3600/60))) + ':' + bn(pad(sec%60)); };
+const mmss = sec => { sec = Math.max(0, Math.floor(sec||0)); return bn(pad(Math.floor(sec/60))) + ':' + bn(pad(sec%60)); };
+const colorOf = s => COLORS[s] || '#' + (Math.abs(Array.from(String(s)).reduce((a,c)=>a*31+c.charCodeAt(0),7)) % 0xbbbbbb + 0x333333).toString(16).padStart(6,'0').slice(-6);
+const uniq = a => Array.from(new Set(a));
+
+/* ---------- routine model ---------- */
+const TOTAL_DAYS = SEED.totalDays;
+const ROWS = [];
+const ROUTINE = SEED.days.map(day => {
+  const rows = day.r.map((r, i) => {
+    const row = {day:day.d, idx:i, rowKey:'d'+day.d+'i'+i, s:r[0], c:r[1], k:r[2], key:r[3]};
+    ROWS.push(row);
+    return row;
+  });
+  return {d:day.d, rv:!!day.rv, ax:!!day.ax, rows};
+});
+const ROW_BY_KEY = {};
+ROWS.forEach(r => { ROW_BY_KEY[r.rowKey] = r; });
+const ALL_KEYS = Object.keys(SEED.items);
+
+function baseMeta(key){
+  return SEED.items[key] || {s:'অন্যান্য', l:key};
+}
+function metaOf(key){
+  const b = baseMeta(key);
+  const e = state.edits[key] || {};
+  return {s:e.s || b.s, l:e.l || b.l, base:b};
+}
+function rowMeta(row){
+  const m = metaOf(row.key);
+  const re = state.rowEdits[row.rowKey] || {};
+  return {s:re.s || m.s, l:re.l || m.l};
+}
+function itemOf(key){
+  if (!state.items[key]) state.items[key] = {st:blankStages(), t:0};
+  if (!state.items[key].st) state.items[key].st = blankStages();
+  return state.items[key];
+}
+function blankStages(){ const o = {}; STAGE_KEYS.forEach(k => o[k] = false); return o; }
+function stageOn(key,k){ return !!(state.items[key] && state.items[key].st && state.items[key].st[k]); }
+function doneStages(key){ const it = state.items[key]; if(!it || !it.st) return 0; return STAGE_KEYS.reduce((a,k)=>a+(it.st[k]?1:0),0); }
+function isComplete(key){ return doneStages(key) === STAGE_KEYS.length; }
+function statusOf(key){
+  const st = (state.items[key] && state.items[key].st) || {};
+  const n = STAGE_KEYS.reduce((a,k)=>a+(st[k]?1:0),0);
+  if (n === STAGE_KEYS.length) return {key:'done', label:'শেষ', cls:'done', icon:'✅'};
+  if (st.mcq && st.sq) return {key:'mcqs', label:'MCQ+SQ হয়েছে', cls:'mcq', icon:'◉'};
+  if (st.mcq) return {key:'mcq', label:'MCQ হয়েছে', cls:'mcq', icon:'◉'};
+  if (st.sq) return {key:'sq', label:'SQ হয়েছে', cls:'sq', icon:'◉'};
+  if (st.cq) return {key:'cq', label:'CQ হয়েছে', cls:'cq', icon:'◉'};
+  if (st.basic) return {key:'basic', label:'Basic হয়েছে', cls:'basic', icon:'◉'};
+  if (st.read) return {key:'read', label:'বই পড়া হয়েছে', cls:'read', icon:'◔'};
+  return {key:'none', label:'হয়নি', cls:'', icon:'○'};
+}
+function allSubjects(){
+  const set = new Set(SUBJECT_ORDER);
+  ALL_KEYS.forEach(k => set.add(metaOf(k).s));
+  ROWS.forEach(r => set.add(rowMeta(r).s));
+  return Array.from(set).sort((a,b) => {
+    const ia = SUBJECT_ORDER.indexOf(a), ib = SUBJECT_ORDER.indexOf(b);
+    if (ia !== -1 || ib !== -1) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+    return a.localeCompare(b, 'bn');
+  });
+}
+
+/* ---------- state ---------- */
+let state;
+let dirHandle = null;
+let folderErr = '';
+const ui = {
+  tab:'today', day:1, filter:'all', subjFilter:'all', open:new Set(), q:'', noteFilter:'সব',
+  editing:null, modal:null,
+  focusMode:'focus', focusLeft:25*60, focusRun:false, focusEnd:0, focusInt:null,
+  dndLeft:25*60, dndRun:false, dndEnd:0, dndInt:null,
+  runKey:null, runBase:0, runAt:0, runInt:null,
+  dirty:false, saveTimer:null, folderTimer:null, clockTimer:null, lastFolderRead:''
+};
+
+function blankState(){
+  return {
+    v:1, start:SEED.start, items:{}, edits:{}, rowEdits:{}, notes:[],
+    activity:{}, focusLog:{}, focusSessions:0,
+    settings:{focus:25, short:5, long:15, theme:null, notify:false},
+    savedAt:null, createdAt:Date.now()
+  };
+}
+function normalize(s){
+  const base = blankState();
+  if (!s || typeof s !== 'object') s = {};
+  const out = Object.assign(base, s);
+  out.items = (s.items && typeof s.items === 'object') ? s.items : {};
+  out.edits = s.edits || {};
+  out.rowEdits = s.rowEdits || {};
+  out.notes = Array.isArray(s.notes) ? s.notes : [];
+  out.activity = s.activity || {};
+  out.focusLog = s.focusLog || {};
+  out.settings = Object.assign({focus:25, short:5, long:15, theme:null, notify:false}, s.settings || {});
+  if (!out.start) out.start = SEED.start;
+  ALL_KEYS.forEach(k => { if (!out.items[k]) out.items[k] = {st:blankStages(), t:0}; });
+  Object.keys(out.items).forEach(k => {
+    const it = out.items[k];
+    if (!it || typeof it !== 'object') out.items[k] = {st:blankStages(), t:0};
+    else { it.st = Object.assign(blankStages(), it.st || {}); it.t = Math.max(0, +it.t || 0); }
+  });
+  return out;
+}
+function hasProgress(s){
+  if (!s) return false;
+  if (s.notes && s.notes.length) return true;
+  if (Object.keys(s.activity || {}).length) return true;
+  return Object.keys(s.items || {}).some(k => {
+    const it = s.items[k];
+    return it && it.st && STAGE_KEYS.some(x => !!it.st[x]);
+  });
+}
+
+/* ---------- dates / day ---------- */
+function dateForDay(n){ return addDays(state.start, n-1); }
+function currentDayNo(){
+  const diff = daysBetween(state.start, todayISO());
+  return clamp(diff + 1, 1, TOTAL_DAYS);
+}
+function dayObj(n){ return ROUTINE[clamp(n,1,TOTAL_DAYS)-1]; }
+function dayStats(day){
+  let total = day.rows.length * STAGE_KEYS.length;
+  let got = 0, finished = 0;
+  const subj = {};
+  day.rows.forEach(row => {
+    const d = doneStages(row.key);
+    got += d;
+    if (d === STAGE_KEYS.length) finished++;
+    const m = rowMeta(row);
+    if (!subj[m.s]) subj[m.s] = {rows:0, done:0, stages:0};
+    subj[m.s].rows++;
+    subj[m.s].stages += d;
+    if (d === STAGE_KEYS.length) subj[m.s].done++;
+  });
+  return {total, got, finished, pct: total ? Math.round(got/total*100) : 0, subj};
+}
+function overall(){
+  let got = 0, total = ALL_KEYS.length * STAGE_KEYS.length, finished = 0;
+  ALL_KEYS.forEach(k => { const d = doneStages(k); got += d; if (d === STAGE_KEYS.length) finished++; });
+  return {got, total, pct: total ? Math.round(got/total*100) : 0, finished, items:ALL_KEYS.length};
+}
+function subjectStats(){
+  const map = {};
+  ALL_KEYS.forEach(k => {
+    const s = metaOf(k).s;
+    if (!map[s]) map[s] = {items:0, stages:0, done:0, time:0};
+    map[s].items++;
+    map[s].stages += doneStages(k);
+    if (isComplete(k)) map[s].done++;
+    map[s].time += (itemOf(k).t || 0);
+  });
+  return map;
+}
+function totalTime(){ return ALL_KEYS.reduce((a,k)=>a + (itemOf(k).t||0), 0); }
+
+function bumpActivity(n){
+  const d = todayISO();
+  state.activity[d] = Math.max(0, (state.activity[d]||0) + n);
+}
+function streak(){
+  let d = todayISO(), n = 0;
+  if (!(state.activity[d] > 0)) d = addDays(d, -1);
+  while (state.activity[d] > 0){ n++; d = addDays(d, -1); }
+  return n;
+}
+function todayTouched(){
+  const t = todayISO();
+  return ALL_KEYS.filter(k => state.items[k] && state.items[k].last === t).length;
+}
+
+/* ---------- save / folder ---------- */
+function setDirty(){
+  ui.dirty = true;
+  renderSaveStatus();
+  clearTimeout(ui.saveTimer);
+  ui.saveTimer = setTimeout(saveLocal, 320);
+  clearTimeout(ui.folderTimer);
+  ui.folderTimer = setTimeout(autoFolderSave, 1800);
+}
+function saveLocal(){
+  state.savedAt = Date.now();
+  try { localStorage.setItem(APP.key, JSON.stringify(state)); }
+  catch(e){ folderErr = 'ব্রাউজার স্টোরেজ ভরে গেছে'; }
+  ui.dirty = false;
+  renderSaveStatus();
+}
+function saveSoon(){ setDirty(); }
+async function autoFolderSave(){
+  if (!dirHandle) return;
+  try {
+    const p = await permissionOf(dirHandle);
+    if (p !== 'granted') { folderErr = 'ফোল্ডারে লেখার অনুমতি দরকার'; renderSaveStatus(); return; }
+    await writeFolder();
+    folderErr = '';
+    renderSaveStatus();
+  } catch(e){
+    folderErr = 'ফোল্ডার: ' + (e.message || 'লেখা যায়নি');
+    renderSaveStatus();
+  }
+}
+async function saveAll(){
+  clearTimeout(ui.saveTimer); clearTimeout(ui.folderTimer);
+  saveLocal();
+  if (!dirHandle){ toast('সেভ হয়েছে — ব্রাউজারে ✓'); return; }
+  try {
+    let p = await permissionOf(dirHandle);
+    if (p !== 'granted') p = await dirHandle.requestPermission({mode:'readwrite'});
+    if (p !== 'granted') throw new Error('অনুমতি দেওয়া হয়নি');
+    await writeFolder();
+    folderErr = '';
+    renderSaveStatus();
+    toast('সেভ হয়েছে — ব্রাউজার + 📁 ' + dirHandle.name);
+  } catch(e){
+    folderErr = e.message || 'ফোল্ডারে লেখা যায়নি';
+    renderSaveStatus();
+    toast('ব্রাউজারে সেভ হয়েছে, ফোল্ডারে নয়: ' + folderErr);
+  }
+}
+function pack(){
+  return {app:'mission-comeback', version:1, savedAt:state.savedAt, state};
+}
+async function writeFolder(){
+  const fh = await dirHandle.getFileHandle(APP.file, {create:true});
+  const w = await fh.createWritable();
+  await w.write(JSON.stringify(pack(), null, 1));
+  await w.close();
+}
+async function readFolder(){
+  const fh = await dirHandle.getFileHandle(APP.file);
+  const f = await fh.getFile();
+  const obj = JSON.parse(await f.text());
+  return normalize(obj.state || obj);
+}
+function permissionOf(h){
+  if (!h || typeof h.queryPermission !== 'function') return Promise.resolve('granted');
+  return h.queryPermission({mode:'readwrite'});
+}
+async function pickFolder(){
+  if (!window.showDirectoryPicker){ toast('এই ব্রাউজারে ফোল্ডার সাপোর্ট নেই — Export/Import ব্যবহার করো'); return; }
+  try {
+    const h = await window.showDirectoryPicker({id:'mission-comeback', mode:'readwrite'});
+    dirHandle = h;
+    folderErr = '';
+    try { await idbSet('dir', h); } catch(e){}
+    try {
+      const old = await readFolder();
+      if (hasProgress(old) && (old.savedAt||0) > (state.savedAt||0)){
+        if (confirm('এই ফোল্ডারে নতুন অগ্রগতি আছে (' + fmtTime(old.savedAt) + ')। সেটা লোড করবে?')) state = old;
+      }
+    } catch(e){}
+    await saveAll();
+    render();
+  } catch(e){
+    if (e && e.name !== 'AbortError') toast('ফোল্ডার যুক্ত হয়নি: ' + e.message);
+  }
+}
+async function restoreFolder(){
+  try { dirHandle = await idbGet('dir'); } catch(e){ dirHandle = null; }
+  if (!dirHandle) return;
+  try {
+    const p = await permissionOf(dirHandle);
+    if (p !== 'granted') return;
+    const old = await readFolder();
+    if (!hasProgress(state) || (old.savedAt||0) > (state.savedAt||0) + 1500){
+      if (!hasProgress(state) || confirm('📁 "' + dirHandle.name + '" ফোল্ডারে নতুন সেভ আছে। লোড করবে?')) {
+        state = old;
+        toast('ফোল্ডার থেকে অগ্রগতি লোড হয়েছে');
+      }
+    }
+  } catch(e){ /* file not there yet */ }
+}
+
+/* tiny IndexedDB for the directory handle */
+function idbOpen(){
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('mission-comeback-db', 1);
+    r.onupgradeneeded = () => { try { r.result.createObjectStore('kv'); } catch(e){} };
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+async function idbGet(k){
+  const db = await idbOpen();
+  return new Promise((res, rej) => {
+    const q = db.transaction('kv').objectStore('kv').get(k);
+    q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
+  });
+}
+async function idbSet(k,v){
+  const db = await idbOpen();
+  return new Promise((res, rej) => {
+    const t = db.transaction('kv','readwrite');
+    t.objectStore('kv').put(v,k);
+    t.oncomplete = () => res(); t.onerror = () => rej(t.error);
+  });
+}
+
+/* ---------- theme / toast ---------- */
+function applyTheme(t){
+  if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  try { localStorage.setItem(APP.themeKey, t || ''); } catch(e){}
+  state.settings.theme = t || null;
+}
+function toggleTheme(){
+  const cur = document.documentElement.dataset.theme;
+  const isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(isDark ? 'light' : 'dark');
+  saveSoon(); render();
+}
+let toastT;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+/* ---------- stage actions ---------- */
+function touchItem(key){
+  const it = itemOf(key);
+  it.last = todayISO();
+  if (isComplete(key)) it.doneAt = todayISO(); else delete it.doneAt;
+}
+function toggleStage(key, k){
+  const it = itemOf(key);
+  it.st[k] = !it.st[k];
+  if (it.st[k]){ bumpActivity(1); it.last = todayISO(); }
+  if (isComplete(key)) it.doneAt = todayISO(); else delete it.doneAt;
+  saveSoon(); render();
+}
+function markAll(key, on){
+  const it = itemOf(key);
+  let changed = 0;
+  STAGE_KEYS.forEach(k => { if (!!it.st[k] !== on){ it.st[k] = on; changed++; } });
+  if (on){ bumpActivity(changed); it.last = todayISO(); it.doneAt = todayISO(); }
+  else delete it.doneAt;
+  saveSoon(); render();
+}
+function markDayAll(day, on){
+  let changed = 0;
+  day.rows.forEach(row => {
+    const it = itemOf(row.key);
+    STAGE_KEYS.forEach(k => { if (!!it.st[k] !== on){ it.st[k] = on; changed++; } });
+    if (on){ it.last = todayISO(); it.doneAt = todayISO(); } else delete it.doneAt;
+  });
+  if (on) bumpActivity(changed);
+  saveSoon(); render();
+  toast(on ? 'দিনের সব টপিক শেষ ✓' : 'দিনের টিক মুছে ফেলা হয়েছে');
+}
+
+/* ---------- task timer ---------- */
+function stopTaskTimer(){
+  if (!ui.runKey) return;
+  const it = itemOf(ui.runKey);
+  it.t = ui.runBase + Math.floor((Date.now() - ui.runAt)/1000);
+  ui.runKey = null;
+  clearInterval(ui.runInt); ui.runInt = null;
+  saveSoon();
+}
+function startTaskTimer(key){
+  if (ui.runKey === key){ stopTaskTimer(); render(); return; }
+  stopTaskTimer();
+  ui.runKey = key;
+  ui.runBase = itemOf(key).t || 0;
+  ui.runAt = Date.now();
+  clearInterval(ui.runInt);
+  ui.runInt = setInterval(() => {
+    if (!ui.runKey) return;
+    const t = ui.runBase + Math.floor((Date.now() - ui.runAt)/1000);
+    $$('[data-time="' + ui.runKey + '"]').forEach(el => el.textContent = '⏱ ' + hms(t));
+  }, 1000);
+  render();
+}
+function flushTaskTimer(){
+  if (!ui.runKey) return;
+  const it = itemOf(ui.runKey);
+  it.t = ui.runBase + Math.floor((Date.now() - ui.runAt)/1000);
+  ui.dirty = true;
+  renderSaveStatus();
+}
+function toggleTaskTimer(key){
+  if (ui.runKey === key) stopTaskTimer(); else startTaskTimer(key);
+  render();
+}
+
+/* ---------- focus / DND ---------- */
+function focusModeSecs(){
+  const s = state.settings;
+  return (ui.focusMode === 'focus' ? s.focus : ui.focusMode === 'short' ? s.short : s.long) * 60;
+}
+function focusStart(){
+  if (ui.focusRun) return;
+  if (ui.focusLeft <= 0) ui.focusLeft = focusModeSecs();
+  ui.focusRun = true;
+  ui.focusEnd = Date.now() + ui.focusLeft*1000;
+  clearInterval(ui.focusInt);
+  ui.focusInt = setInterval(focusTick, 400);
+  renderFocusClock();
+  render();
+}
+function focusPause(){
+  if (!ui.focusRun) return;
+  ui.focusLeft = Math.max(0, Math.ceil((ui.focusEnd - Date.now())/1000));
+  ui.focusRun = false;
+  clearInterval(ui.focusInt); ui.focusInt = null;
+  render();
+}
+function focusReset(){
+  ui.focusRun = false; clearInterval(ui.focusInt); ui.focusInt = null;
+  ui.focusLeft = focusModeSecs();
+  render();
+}
+function focusTick(){
+  const left = Math.max(0, Math.ceil((ui.focusEnd - Date.now())/1000));
+  ui.focusLeft = left;
+  renderFocusClock();
+  if (left <= 0) focusComplete();
+}
+function focusComplete(){
+  ui.focusRun = false; clearInterval(ui.focusInt); ui.focusInt = null;
+  if (ui.focusMode === 'focus'){
+    const d = todayISO();
+    state.focusLog[d] = (state.focusLog[d]||0) + state.settings.focus;
+    state.focusSessions = (state.focusSessions||0) + 1;
+    saveSoon();
+    notify('ফোকাস শেষ — এখন বিরতি নাও ☕');
+    ui.focusMode = state.focusSessions % 4 === 0 ? 'long' : 'short';
+  } else {
+    notify('বিরতি শেষ — আবার ফোকাস শুরু করো');
+    ui.focusMode = 'focus';
+  }
+  ui.focusLeft = focusModeSecs();
+  chime();
+  render();
+}
+function renderFocusClock(){
+  const el = $('#clockBig'); if (el) el.textContent = mmss(ui.focusLeft);
+  const b = $('#focusToggle'); if (b) b.textContent = ui.focusRun ? '⏸ থামাও' : '▶ শুরু করো';
+}
+function notify(msg){
+  toast(msg);
+  try {
+    if ('Notification' in window && Notification.permission === 'granted') new Notification(APP.title, {body:msg});
+  } catch(e){}
+}
+function chime(){
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    const c = new AC(); const t = c.currentTime;
+    [660,880,990].forEach((f,i) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.frequency.value = f; o.type = 'sine';
+      g.gain.setValueAtTime(0.0001, t+i*0.18);
+      g.gain.exponentialRampToValueAtTime(0.18, t+i*0.18+0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+i*0.18+0.16);
+      o.connect(g); g.connect(c.destination); o.start(t+i*0.18); o.stop(t+i*0.18+0.2);
+    });
+    setTimeout(() => { try{ c.close(); }catch(e){} }, 1200);
+  } catch(e){}
+}
+function openDnd(){
+  stopTaskTimer();
+  if (ui.dndLeft <= 0) ui.dndLeft = state.settings.focus*60;
+  $('#dnd').hidden = false;
+  document.body.style.overflow = 'hidden';
+  dndUpdate();
+}
+function closeDnd(){
+  $('#dnd').hidden = true;
+  document.body.style.overflow = '';
+  ui.dndRun = false; clearInterval(ui.dndInt); ui.dndInt = null;
+}
+function dndToggle(){
+  if (ui.dndRun){ dndPause(); return; }
+  ui.dndRun = true;
+  ui.dndEnd = Date.now() + ui.dndLeft*1000;
+  clearInterval(ui.dndInt);
+  ui.dndInt = setInterval(dndTick, 400);
+  dndUpdate();
+}
+function dndPause(){
+  ui.dndLeft = Math.max(0, Math.ceil((ui.dndEnd - Date.now())/1000));
+  ui.dndRun = false; clearInterval(ui.dndInt); ui.dndInt = null;
+  dndUpdate();
+}
+function dndReset(){
+  ui.dndRun = false; clearInterval(ui.dndInt); ui.dndInt = null;
+  ui.dndLeft = state.settings.focus*60;
+  dndUpdate();
+}
+function dndTick(){
+  ui.dndLeft = Math.max(0, Math.ceil((ui.dndEnd - Date.now())/1000));
+  dndUpdate();
+  if (ui.dndLeft <= 0){
+    ui.dndRun = false; clearInterval(ui.dndInt); ui.dndInt = null;
+    const d = todayISO();
+    state.focusLog[d] = (state.focusLog[d]||0) + state.settings.focus;
+    state.focusSessions = (state.focusSessions||0) + 1;
+    saveSoon(); chime(); notify('ফোকাস শেষ!');
+    ui.dndLeft = state.settings.focus*60;
+    dndUpdate();
+  }
+}
+function dndUpdate(){
+  const el = $('#dndClock'); if (el) el.textContent = mmss(ui.dndLeft);
+  const now = $('#dndNow'); if (now) now.textContent = fmtClock() + ' • ' + fmtDate(todayISO());
+  const b = $('#dndToggle'); if (b) b.textContent = ui.dndRun ? '⏸ থামাও' : '▶ শুরু করো';
+}
+
+/* ---------- render: chrome ---------- */
+function renderSaveStatus(){
+  const el = $('#saveStatus'); if (!el) return;
+  const folder = dirHandle ? ' • 📁 ' + esc(dirHandle.name) : '';
+  let html;
+  if (ui.dirty) html = '<span class="dot"></span> সেভ হচ্ছে…';
+  else if (state.savedAt) html = '<span class="dot"></span> <b>সেভ হয়েছে</b> ' + fmtTime(state.savedAt) + folder;
+  else html = '<span class="dot"></span> স্বয়ংক্রিয় সেভ চালু — প্রথম টিক দিলেই সেভ হবে';
+  if (folderErr) html += ' • <span class="warnTxt">' + esc(folderErr) + '</span>';
+  if (!window.showDirectoryPicker) html += ' • <span class="muted">ফোল্ডার নেই; Export/Import ব্যবহার করো</span>';
+  el.innerHTML = html;
+  el.classList.toggle('saved', !ui.dirty && !!state.savedAt);
+  const fb = $('#folderBtn');
+  if (fb){
+    fb.hidden = !window.showDirectoryPicker;
+    fb.textContent = dirHandle ? '📁 ' + dirHandle.name : '📁 ফোল্ডার';
+  }
+}
+function renderChrome(){
+  $('#pillDay').textContent = 'Day ' + bn(ui.day) + ' / ' + bn(TOTAL_DAYS);
+  $('#subtitle').textContent = APP.subtitle;
+  $$('#tabs [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === ui.tab));
+  renderSaveStatus();
+  const today = currentDayNo();
+  const day = dayObj(ui.day);
+  document.title = 'Day ' + bn(ui.day) + ' • ' + APP.title;
+}
+function render(){ renderChrome(); $('#view').innerHTML = views[ui.tab] ? views[ui.tab]() : ''; }
+
+/* ---------- render: today ---------- */
+function heroHTML(day){
+  const s = dayStats(day);
+  const date = dateForDay(day.d);
+  const isToday = day.d === currentDayNo();
+  const tags = [];
+  tags.push('<span class="htag">' + (isToday ? 'আজকের রুটিন' : 'রুটিন দিন') + '</span>');
+  if (day.rv) tags.push('<span class="htag rev">🔁 রিভিশন</span>');
+  if (day.ax) tags.push('<span class="htag">➕ অতিরিক্ত দিন</span>');
+  const mainN = day.rows.filter(r => r.k === 'main').length;
+  const extraN = day.rows.length - mainN;
+  tags.push('<span class="htag">MAIN ' + bn(mainN) + ' + EXTRA ' + bn(extraN) + ' = ' + bn(day.rows.length) + '</span>');
+  return '<section class="hero">' +
+    '<div>' +
+      '<div class="kicker">📍 ' + (isToday ? 'আজকের রুটিন' : 'রুটিনের দিন') + ' • ' + bn(Math.max(0, daysBetween(todayISO(), dateForDay(TOTAL_DAYS)))) + ' দিন বাকি</div>' +
+      '<div class="dayno">Day ' + bn(day.d) + ' <small>/ ' + bn(TOTAL_DAYS) + '</small></div>' +
+      '<div class="date">' + fmtDate(date) + '</div>' +
+      '<div class="tagrow">' + tags.join('') + '</div>' +
+      '<div class="navb">' +
+        '<button class="btn" data-act="prev" ' + (day.d<=1?'disabled':'') + '>← আগের</button>' +
+        '<button class="btn" data-act="next" ' + (day.d>=TOTAL_DAYS?'disabled':'') + '>পরের →</button>' +
+        (isToday ? '' : '<button class="btn" data-act="today">আজকে ফিরো</button>') +
+        '<button class="btn" data-act="routine">সব দিন</button>' +
+      '</div>' +
+      '<div class="motiv">মনে খারাপ? শুধু একটা টপিক শেষ করো — বাকিটা নিজেই এগিয়ে যাবে।</div>' +
+    '</div>' +
+    '<div class="ring" style="--p:' + s.pct + '"><div><b>' + bn(s.got) + '/' + bn(s.total) + '</b><span>' + bn(s.pct) + '% এই দিন</span></div></div>' +
+  '</section>';
+}
+function subjectStrip(day, stats){
+  const list = Object.keys(stats.subj).sort((a,b) => {
+    const ia = SUBJECT_ORDER.indexOf(a), ib = SUBJECT_ORDER.indexOf(b);
+    return (ia===-1?999:ia) - (ib===-1?999:ib);
+  });
+  let html = '<div class="strip">';
+  html += '<button class="schip ' + (ui.filter==='all'?'on':'') + '" data-filter="all">' +
+    '<span class="srow"><span class="sdot" style="background:var(--accent)"></span>সব বিষয়</span>' +
+    '<span class="scount">' + bn(stats.finished) + '/' + bn(day.rows.length) + ' শেষ</span>' +
+    '<span class="sbar"><i style="width:' + stats.pct + '%;background:var(--accent)"></i></span></button>';
+  list.forEach(s => {
+    const x = stats.subj[s];
+    const pct = x.rows ? Math.round(x.done/x.rows*100) : 0;
+    const c = colorOf(s);
+    html += '<button class="schip ' + (ui.filter===s?'on':'') + '" data-filter="' + esc(s) + '">' +
+      '<span class="srow"><span class="sdot" style="background:' + c + '"></span>' + esc(s) + '</span>' +
+      '<span class="scount">' + bn(x.done) + '/' + bn(x.rows) + ' শেষ</span>' +
+      '<span class="sbar"><i style="width:' + pct + '%;background:' + c + '"></i></span></button>';
+  });
+  html += '</div>';
+  return html;
+}
+function taskHTML(row){
+  const m = rowMeta(row);
+  const it = itemOf(row.key);
+  const st = statusOf(row.key);
+  const n = doneStages(row.key);
+  const running = ui.runKey === row.key;
+  return '<article class="task ' + (isComplete(row.key)?'doneCard':'') + '" style="--c:' + colorOf(m.s) + '">' +
+    '<div class="thead">' +
+      '<span class="badge" style="background:' + colorOf(m.s) + '">' + esc(m.s) + '</span>' +
+      '<span class="kindtag ' + (row.k==='revision'?'rev':'') + '">' + (KIND_LABEL[row.k]||row.k) + '</span>' +
+      '<span class="status ' + st.cls + '">' + esc(st.label) + '</span>' +
+    '</div>' +
+    '<h4>' + esc(m.l) + '</h4>' +
+    '<div class="stages">' + STAGES.map(([k,label]) =>
+      '<button class="stage ' + (it.st[k]?'on':'') + '" data-stage="' + k + '" data-key="' + esc(row.key) + '">' +
+        '<span class="box">' + (it.st[k]?'✓':'') + '</span>' + label + '</button>'
+    ).join('') + '</div>' +
+    '<div class="taskfoot">' +
+      '<button class="tbtn time ' + (running?'run':'') + '" data-act="taskTimer" data-key="' + esc(row.key) + '" title="স্টাডি টাইমার">⏱ <span data-time="' + esc(row.key) + '">' + hms(it.t) + '</span></button>' +
+      '<span class="miniCount">' + bn(n) + '/' + bn(STAGE_KEYS.length) + ' ধাপ</span>' +
+      '<span class="spacer"></span>' +
+      '<button class="tbtn" data-act="markAll" data-key="' + esc(row.key) + '" title="সব ধাপ টিক">✓ সব</button>' +
+      '<button class="tbtn" data-act="clearAll" data-key="' + esc(row.key) + '" title="সব টিক মুছো">↺</button>' +
+      '<button class="tbtn" data-act="edit" data-key="' + esc(row.key) + '" data-row="' + esc(row.rowKey) + '" title="বিষয় / টপিক বদলাও">✏️ সম্পাদনা</button>' +
+    '</div>' +
+  '</article>';
+}
+function renderToday(){
+  const day = dayObj(ui.day);
+  const stats = dayStats(day);
+  const isToday = day.d === currentDayNo();
+  const tiles = '<div class="tiles">' +
+    '<div class="tile"><span>আজ ছোঁয়া টপিক</span><b>' + bn(todayTouched()) + '</b></div>' +
+    '<div class="tile"><span>এই দিনের অগ্রগতি</span><b>' + bn(stats.pct) + '%</b></div>' +
+    '<div class="tile"><span>স্ট্রিক</span><b>' + bn(streak()) + ' দিন</b></div>' +
+    '<div class="tile"><span>আজ ফোকাস</span><b>' + bn(state.focusLog[todayISO()]||0) + ' মিনিট</b></div>' +
+  '</div>';
+  let content = '';
+  const filtered = ui.filter === 'all' ? day.rows : day.rows.filter(r => rowMeta(r).s === ui.filter);
+  const groups = [
+    {k:'main', title:'MAIN', hint:'ভিত্তি — ৩টি'},
+    {k:'extra', title:'EXTRA', hint:'BGS + English'},
+    {k:'revision', title:'রিভিশন', hint:'পুনরাবৃত্তি'}
+  ];
+  groups.forEach(g => {
+    let rows;
+    if (g.k === 'main') rows = filtered.filter(r => r.k === 'main');
+    else if (g.k === 'revision') rows = filtered.filter(r => r.k === 'revision');
+    else rows = filtered.filter(r => r.k !== 'main' && r.k !== 'revision');
+    if (!rows.length) return;
+    const done = rows.filter(r => isComplete(r.key)).length;
+    content += '<div class="sectionTitle">' + g.title + ' <span class="n">' + bn(done) + '/' + bn(rows.length) + ' শেষ</span>' +
+      '<span class="muted small" style="font-weight:400">' + g.hint + '</span></div>' +
+      rows.map(taskHTML).join('');
+  });
+  if (!filtered.length) content = '<div class="empty">এই বিষয়ে এই দিনে কোনো টপিক নেই।</div>';
+  const toolbar = '<div class="spread" style="margin-top:10px">' +
+    '<button class="btn small" data-act="dayAll" data-on="1">✓ দিনের সব শেষ</button>' +
+    '<button class="btn small ghost" data-act="dayAll" data-on="0">↺ দিনের সব টিক মুছো</button>' +
+    '<button class="btn small ghost" data-act="routine">🗓️ পুরো রুটিন</button>' +
+  '</div>';
+  return heroHTML(day) + tiles + subjectStrip(day, stats) + content + toolbar;
+}
+
+/* ---------- render: routine ---------- */
+function renderRoutine(){
+  const today = currentDayNo();
+  const cards = ROUTINE.map(day => {
+    const s = dayStats(day);
+    let cls = 'dcard';
+    if (s.pct === 100) cls += ' good';
+    else if (s.got > 0) cls += ' partial';
+    if (day.d === today) cls += ' today';
+    if (day.rv) cls += ' rev';
+    const date = dateForDay(day.d);
+    return '<button class="' + cls + '" data-act="goday" data-d="' + day.d + '">' +
+      '<span class="dn">Day ' + bn(day.d) + '</span>' +
+      '<span class="dd">' + fmtShort(date) + '</span>' +
+      (day.ax ? '<span class="axb">অতিরিক্ত</span>' : '') +
+      '<span class="dp">' + bn(s.finished) + '/' + bn(day.rows.length) + ' শেষ • ' + bn(s.pct) + '%</span>' +
+      '<span class="dbar"><i style="width:' + s.pct + '%"></i></span>' +
+    '</button>';
+  }).join('');
+  return '<section class="card">' +
+    '<div class="spread"><div><h3>🗓️ ৫৩ দিনের রুটিন</h3>' +
+    '<p class="muted" style="margin-top:2px">শুরু ' + fmtDate(state.start) + ' • মূল ৪৫ দিন শেষ ' + fmtDate(dateForDay(45)) + ' • অতিরিক্ত ' + fmtDate(dateForDay(46)) + ' → ' + fmtDate(dateForDay(TOTAL_DAYS)) + '</p></div>' +
+    '<button class="btn primary small" data-act="today">আজকের দিনে যাও</button></div>' +
+    '<div class="legend mt8"><span><i style="background:var(--card)"></i>হয়নি</span><span><i style="background:var(--warn-soft)"></i>চলছে</span><span><i style="background:var(--ok-soft)"></i>শেষ</span><span><i style="border:2px solid var(--accent);background:transparent"></i>আজ</span><span><b style="color:var(--accent)">R</b> রিভিশন</span></div>' +
+    '<div class="grid">' + cards + '</div>' +
+  '</section>' +
+  '<section class="card mt12"><div class="spread"><div><h3>📌 এই রুটিন কীভাবে চলে</h3>' +
+    '<p class="muted" style="margin-top:4px">প্রতিদিন MAIN ৩টি + EXTRA ২টি (ধর্মের দিনে ৬টি)। প্রতিটি টপিকে ৫টি ধাপ: বই পড়া → Basic → CQ → MCQ → SQ। সব ধাপ টিক দিলে টপিক “শেষ”।</p></div>' +
+    '<a class="btn small" href="routine.pdf" target="_blank" rel="noopener">📄 মূল PDF</a></div></section>';
+}
+
+/* ---------- render: subjects ---------- */
+function itemRowHTML(key){
+  const m = metaOf(key);
+  const it = itemOf(key);
+  const st = statusOf(key);
+  return '<div class="chrow">' +
+    '<div class="chtop"><div class="chname"><span>' + esc(m.l) + '</span></div>' +
+      '<span class="status ' + st.cls + '">' + esc(st.label) + '</span></div>' +
+    '<div class="stages">' + STAGES.map(([k,label]) =>
+      '<button class="stage ' + (it.st[k]?'on':'') + '" data-stage="' + k + '" data-key="' + esc(key) + '">' +
+      '<span class="box">' + (it.st[k]?'✓':'') + '</span>' + label + '</button>').join('') + '</div>' +
+    '<div class="taskfoot">' +
+      '<button class="tbtn time ' + (ui.runKey===key?'run':'') + '" data-act="taskTimer" data-key="' + esc(key) + '">⏱ <span data-time="' + esc(key) + '">' + hms(it.t) + '</span></button>' +
+      '<span class="spacer"></span>' +
+      '<button class="tbtn" data-act="edit" data-key="' + esc(key) + '">✏️ বিষয়/টপিক</button>' +
+    '</div>' +
+  '</div>';
+}
+function subjectsListHTML(){
+  const q = ui.q.trim().toLowerCase();
+  const map = {};
+  ALL_KEYS.forEach(k => {
+    const m = metaOf(k);
+    if (q && !m.l.toLowerCase().includes(q) && !m.s.toLowerCase().includes(q)) return;
+    if (ui.subjFilter === 'done' && !isComplete(k)) return;
+    if (ui.subjFilter === 'progress' && (isComplete(k) || doneStages(k) === 0)) return;
+    if (ui.subjFilter === 'none' && doneStages(k) > 0) return;
+    if (!map[m.s]) map[m.s] = [];
+    map[m.s].push(k);
+  });
+  const subs = Object.keys(map).sort((a,b) => {
+    const ia = SUBJECT_ORDER.indexOf(a), ib = SUBJECT_ORDER.indexOf(b);
+    return (ia===-1?999:ia) - (ib===-1?999:ib);
+  });
+  if (!subs.length) return '<div class="empty">কিছু পাওয়া যায়নি।</div>';
+  return subs.map(s => {
+    const keys = map[s];
+    const got = keys.reduce((a,k)=>a+doneStages(k),0);
+    const total = keys.length * STAGE_KEYS.length;
+    const pct = total ? Math.round(got/total*100) : 0;
+    const isOpen = !!q || ui.open.has(s);
+    const c = colorOf(s);
+    return '<section>' +
+      '<button class="subjHead" data-act="toggleSubj" data-s="' + esc(s) + '">' +
+        '<span class="badge" style="background:' + c + '">' + esc(s) + '</span>' +
+        '<span class="sp"><span class="bar"><i style="width:' + pct + '%;background:' + c + '"></i></span></span>' +
+        '<span class="cnt">' + bn(pct) + '% • ' + bn(keys.length) + ' টপিক</span>' +
+        '<span class="chev">' + (isOpen?'▾':'▸') + '</span>' +
+      '</button>' +
+      (isOpen ? '<div style="margin-top:4px">' + keys.map(itemRowHTML).join('') + '</div>' : '') +
+    '</section>';
+  }).join('');
+}
+function renderSubjects(){
+  return '<section class="card">' +
+    '<div class="spread"><h3>📚 সব বিষয় ও টপিক</h3>' +
+    '<span class="muted small">' + bn(ALL_KEYS.length) + ' টপিক • ' + bn(overall().pct) + '% সম্পূর্ণ</span></div>' +
+    '<div class="toolbar mt8">' +
+      '<input class="search" id="q" type="search" placeholder="🔎 টপিক বা বিষয় খুঁজো…" value="' + esc(ui.q) + '">' +
+      '<button class="btn small ghost" data-act="openAll">সব খোলা</button>' +
+      '<button class="btn small ghost" data-act="closeAll">সব বন্ধ</button>' +
+    '</div>' +
+    '<div class="chips" style="margin-top:2px">' +
+      [['all','সব'],['none','হয়নি'],['progress','চলছে'],['done','শেষ']].map(([k,l]) =>
+        '<button class="chip ' + (ui.subjFilter===k?'on':'') + '" data-sfilter="' + k + '">' + l + '</button>').join('') +
+    '</div>' +
+    '<p class="hint">✏️ চাপলে বিষয় বা টপিকের নাম বদলানো যাবে — সব দিনে বা শুধু একটি দিনে। টিক দিলেই অগ্রগতি সেভ হবে।</p>' +
+  '</section>' +
+  '<div id="subjList">' + subjectsListHTML() + '</div>';
+}
+
+/* ---------- render: focus ---------- */
+function renderFocus(){
+  const s = state.settings;
+  const modes = [['focus','🍅 ফোকাস'],['short','☕ ছোট বিরতি'],['long','🌿 লম্বা বিরতি']];
+  const todayMins = state.focusLog[todayISO()] || 0;
+  const subjTimes = Object.entries(subjectStats()).filter(([,x]) => x.time > 0)
+    .sort((a,b) => b[1].time - a[1].time).slice(0,6);
+  return '<section class="card">' +
+    '<div class="modes">' + modes.map(([m,l]) =>
+      '<button class="mode ' + (ui.focusMode===m?'on':'') + '" data-act="focusMode" data-m="' + m + '">' + l + '</button>').join('') + '</div>' +
+    '<div class="clockBig" id="clockBig">' + mmss(ui.focusLeft) + '</div>' +
+    '<div class="clockSub">' + (ui.focusRun ? 'চলছে… ফোন দূরে রাখো' : 'শুরু করলে টাইমার চলবে') + '</div>' +
+    '<div class="btns center">' +
+      '<button class="btn primary" id="focusToggle" data-act="focusToggle">' + (ui.focusRun?'⏸ থামাও':'▶ শুরু করো') + '</button>' +
+      '<button class="btn" data-act="focusReset">↺ রিসেট</button>' +
+      '<button class="btn" data-act="dnd">🔕 Do Not Disturb</button>' +
+    '</div>' +
+    '<p class="muted" style="text-align:center;margin-top:10px">আজ ফোকাস: ' + bn(todayMins) + ' মিনিট • মোট সেশন: ' + bn(state.focusSessions||0) + '</p>' +
+  '</section>' +
+  '<section class="card mt12"><h3>⚙️ টাইমার সেটিং</h3>' +
+    '<div class="formrow">' +
+      '<label class="field">ফোকাস (মিনিট)<input type="number" id="setFocus" min="1" max="180" value="' + s.focus + '"></label>' +
+      '<label class="field">ছোট বিরতি<input type="number" id="setShort" min="1" max="60" value="' + s.short + '"></label>' +
+      '<label class="field">লম্বা বিরতি<input type="number" id="setLong" min="1" max="90" value="' + s.long + '"></label>' +
+    '</div>' +
+    '<div class="btns mt8"><button class="btn primary" data-act="focusSettings">✓ সেট করো</button>' +
+    '<button class="btn" data-act="notify">🔔 নোটিফিকেশন চালু</button></div>' +
+  '</section>' +
+  '<section class="card mt12"><div class="spread"><h3>⏱ বিষয়ভিত্তিক মোট সময়</h3><span class="muted small">' + hms(totalTime()) + ' মোট</span></div>' +
+    (subjTimes.length ? subjTimes.map(([name,x]) =>
+      '<div class="subjProg"><div class="top"><b>' + esc(name) + '</b><span>' + hms(x.time) + '</span></div>' +
+      '<div class="bar"><i style="width:' + Math.min(100, x.time/Math.max(1,totalTime())*100) + '%;background:' + colorOf(name) + '"></i></div></div>'
+    ).join('') : '<p class="muted mt8">এখনো টাইমার চালাওনি। প্রতিটি টপিক কার্ডের ⏱ বাটনে চাপ দিয়ে সময় গোনা শুরু করো।</p>') +
+  '</section>' +
+  '<section class="card mt12"><h3>🔕 Do Not Disturb</h3><p class="muted mt8">পুরো স্ক্রিনে শুধু টাইমার — নোটিফিকেশন, টাস্ক, কিছু দেখাবে না। Start চাপলেই কাউন্টডাউন শুরু।</p>' +
+  '<button class="btn primary mt8" data-act="dnd">DND চালু করো</button></section>';
+}
+
+/* ---------- render: stats ---------- */
+function renderStats(){
+  const o = overall();
+  const subs = subjectStats();
+  const counts = {done:0,mcqs:0,mcq:0,sq:0,cq:0,basic:0,read:0,none:0};
+  ALL_KEYS.forEach(k => counts[statusOf(k).key]++);
+  const labels = [['done','✅ শেষ'],['mcqs','MCQ+SQ'],['mcq','MCQ'],['sq','SQ'],['cq','CQ'],['basic','Basic'],['read','বই পড়া'],['none','হয়নি']];
+  const tiles = '<div class="tiles">' +
+    '<div class="tile"><span>মোট অগ্রগতি</span><b>' + bn(o.pct) + '%</b></div>' +
+    '<div class="tile"><span>শেষ টপিক</span><b>' + bn(o.finished) + '/' + bn(o.items) + '</b></div>' +
+    '<div class="tile"><span>স্ট্রিক</span><b>' + bn(streak()) + ' দিন</b></div>' +
+    '<div class="tile"><span>মোট স্টাডি টাইম</span><b style="font-size:17px">' + hms(totalTime()) + '</b></div>' +
+  '</div>';
+  const countTiles = '<div class="tiles" style="grid-template-columns:repeat(4,1fr)">' +
+    labels.map(([k,l]) => '<div class="tile"><span>' + l + '</span><b style="font-size:17px">' + bn(counts[k]) + '</b></div>').join('') +
+  '</div>';
+  const subjBars = Object.keys(subs).sort((a,b) => {
+    const ia = SUBJECT_ORDER.indexOf(a), ib = SUBJECT_ORDER.indexOf(b);
+    return (ia===-1?999:ia) - (ib===-1?999:ib);
+  }).map(name => {
+    const x = subs[name], pct = x.items ? Math.round(x.stages/(x.items*STAGE_KEYS.length)*100) : 0;
+    return '<div class="subjProg"><div class="top"><b>' + esc(name) + '</b><span>' + bn(x.done) + '/' + bn(x.items) + ' শেষ • ' + bn(pct) + '%</span></div>' +
+      '<div class="bar"><i style="width:' + pct + '%;background:' + colorOf(name) + '"></i></div></div>';
+  }).join('');
+  const heat = ROUTINE.map(day => {
+    const s = dayStats(day);
+    const p = s.pct;
+    const bg = p === 0 ? 'var(--line2)' : 'color-mix(in srgb, var(--ok) ' + Math.max(18, p) + '%, var(--card2))';
+    return '<div title="Day ' + bn(day.d) + ' • ' + bn(p) + '%" style="height:22px;border-radius:4px;background:' + bg + ';border:1px solid var(--line);' + (day.d===currentDayNo()?'outline:2px solid var(--accent);outline-offset:1px':'') + '"></div>';
+  }).join('');
+  return tiles + '<section class="card mt12"><h3>টপিকের অবস্থা</h3>' + countTiles + '</section>' +
+    '<section class="card mt12"><h3>বিষয়ভিত্তিক অগ্রগতি</h3>' + subjBars + '</section>' +
+    '<section class="card mt12"><h3>দিনভিত্তিক অগ্রগতি</h3><p class="muted small">প্রতিটি ঘর একদিন — সবুজ যত গাঢ়, তত শেষ।</p>' +
+    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(18px,1fr));gap:3px;margin-top:8px">' + heat + '</div></section>';
+}
+
+/* ---------- render: notes ---------- */
+function renderNotes(){
+  const subs = ['সাধারণ'].concat(allSubjects());
+  const items = state.notes.slice().reverse().filter(n => ui.noteFilter === 'সব' || n.type === ui.noteFilter);
+  return '<section class="card">' +
+    '<h3>📝 ভুল ও সূত্রের খাতা</h3>' +
+    '<p class="hint">পরীক্ষার আগে শুধু এই নোটগুলো পড়বে — যেখানে ভুল করেছ, সূত্র ভুলে গেছ, সেখানে লিখে রাখো।</p>' +
+    '<div class="formrow">' +
+      '<label class="field">ধরন<select id="nType">' + NOTE_TYPES.map(t => '<option>' + esc(t) + '</option>').join('') + '</select></label>' +
+      '<label class="field">বিষয়<select id="nSubj">' + subs.map(s => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('') + '</select></label>' +
+    '</div>' +
+    '<label class="field mt8">নোট<textarea id="nText" placeholder="যেমন: v = u + at — এখানে a ঋণাত্মক হলে মন্দন…"></textarea></label>' +
+    '<div class="mt8"><button class="btn primary" data-act="addNote">＋ নোট যোগ করো</button></div>' +
+  '</section>' +
+  '<div class="chips">' + ['সব'].concat(NOTE_TYPES).map(f =>
+    '<button class="chip ' + (ui.noteFilter===f?'on':'') + '" data-act="noteFilter" data-f="' + esc(f) + '">' + esc(f) + '</button>').join('') + '</div>' +
+  (items.length ? items.map(n => {
+    const c = n.subj && n.subj !== 'সাধারণ' ? colorOf(n.subj) : 'var(--muted)';
+    return '<div class="note" style="--c:' + c + '"><div class="nhead">' +
+      '<span class="status read">' + esc(n.type) + '</span>' +
+      (n.subj && n.subj !== 'সাধারণ' ? '<span class="badge" style="background:' + c + '">' + esc(n.subj) + '</span>' : '') +
+      '<span class="muted">' + fmtShort(n.at) + '</span>' +
+      '<button class="tbtn" data-act="delNote" data-id="' + esc(n.id) + '">✕</button>' +
+      '</div><p>' + esc(n.text) + '</p></div>';
+  }).join('') : '<div class="empty">এই ফিল্টারে কোনো নোট নেই।</div>');
+}
+
+/* ---------- render: settings ---------- */
+function renderSettings(){
+  const folderTxt = dirHandle ? 'যুক্ত: ' + dirHandle.name : 'যুক্ত নয়';
+  return '<section class="card"><h3>⚙️ সেটিংস</h3>' +
+    '<div class="setrow"><div class="sl"><b>রুটিন শুরুর তারিখ</b><span>ডিফল্ট ৭ ডিসেম্বর ২০২৬ — বদলালে Day হিসাব বদলাবে</span></div>' +
+      '<input type="date" id="startDate" value="' + esc(state.start) + '" style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 9px"></div>' +
+    '<div class="setrow"><div class="sl"><b>থিম</b><span>ডার্ক / লাইট</span></div>' +
+      '<button class="btn small" data-act="theme">' + (document.documentElement.dataset.theme==='dark'?'☀️ লাইট':'🌙 ডার্ক') + '</button></div>' +
+    '<div class="setrow"><div class="sl"><b>📁 ফোল্ডার সেভ</b><span>' + esc(folderTxt) + ' — Chrome/Edge ডেস্কটপে কাজ করে</span></div>' +
+      '<div class="btns">' + (window.showDirectoryPicker ? '<button class="btn small primary" data-act="folder">ফোল্ডার যুক্ত করো</button>' : '<span class="muted small">এই ব্রাউজারে নেই</span>') +
+      (dirHandle ? '<button class="btn small danger" data-act="removeFolder">আলাদা করো</button>' : '') + '</div></div>' +
+    '<div class="setrow"><div class="sl"><b>⬇ Export</b><span>পুরো অগ্রগতি JSON ফাইলে — ব্যাকআপ বা অন্য ডিভাইসে নেওয়ার জন্য</span></div>' +
+      '<button class="btn small" data-act="export">Export JSON</button></div>' +
+    '<div class="setrow"><div class="sl"><b>⬆ Import</b><span>আগের JSON ব্যাকআপ ফিরিয়ে আনো</span></div>' +
+      '<button class="btn small" data-act="import">Import JSON</button></div>' +
+    '<div class="setrow"><div class="sl"><b>📄 CSV</b><span>Excel/Google Sheets-এ খোলার জন্য সব টপিকের অবস্থা</span></div>' +
+      '<button class="btn small" data-act="csv">Export CSV</button></div>' +
+  '</section>' +
+  '<section class="card mt12"><h3>🧹 রিসেট</h3>' +
+    '<div class="setrow"><div class="sl"><b>শুধু অগ্রগতি রিসেট</b><span>সব টিক, টাইমার, স্ট্রিক মুছে যাবে — বিষয়/টপিকের নাম থাকবে</span></div>' +
+      '<button class="btn small danger" data-act="resetProgress">রিসেট</button></div>' +
+    '<div class="setrow"><div class="sl"><b>বিষয়/টপিকের নাম আগের মতো</b><span>সব সম্পাদনা মুছে মূল PDF-এর নাম ফিরবে</span></div>' +
+      '<button class="btn small" data-act="resetRoutine">নাম রিসেট</button></div>' +
+    '<div class="setrow"><div class="sl"><b>সবকিছু রিসেট</b><span>অগ্রগতি + নোট + সম্পাদনা — সব</span></div>' +
+      '<button class="btn small danger" data-act="resetAll">সব রিসেট</button></div>' +
+  '</section>' +
+  '<section class="card mt12"><h3>ℹ️ অ্যাপ</h3>' +
+    '<p class="muted small" style="line-height:1.8">Mission Comeback • SSC ২০২৭ • রুটিন ' + esc(SEED.version) + ' • অ্যাপ v' + APP.version + '<br>' +
+    'সোর্স: <a href="routine.pdf" target="_blank" rel="noopener">ssc-routine-45day-v3-2.pdf</a> (২৩ পৃষ্ঠা)<br>' +
+    'সেভ: ব্রাউজারে স্বয়ংক্রিয় + চাইলে ফোল্ডারে <span class="kbd">mission-progress.json</span><br>' +
+    'ফোনে ফোল্ডার সাপোর্ট নেই — Export/Import বা ফোনের ব্রাউজার স্টোরেজ ব্যবহার করো।</p>' +
+  '</section>';
+}
+
+const views = {today:renderToday, routine:renderRoutine, subjects:renderSubjects, focus:renderFocus, stats:renderStats, notes:renderNotes, settings:renderSettings};
+
+/* ---------- modal: edit subject/topic ---------- */
+function openEdit(key, rowKey){
+  const m = metaOf(key);
+  const row = rowKey ? ROW_BY_KEY[rowKey] : null;
+  const subs = allSubjects();
+  if (!subs.includes(m.s)) subs.unshift(m.s);
+  const hasRow = !!row;
+  const re = row ? state.rowEdits[row.rowKey] : null;
+  const curS = (re && re.s) || m.s;
+  const curL = (re && re.l) || m.l;
+  ui.modal = {type:'edit', key, rowKey};
+  $('#modalRoot').innerHTML = '<div class="modalWrap" data-mact="backdrop"><div class="modal" role="dialog" aria-modal="true" aria-label="বিষয় ও টপিক সম্পাদনা">' +
+    '<h3>✏️ বিষয় / টপিক বদলাও</h3>' +
+    '<p class="mhint">' + (row ? 'Day ' + bn(row.day) + ' • ' + esc(KIND_LABEL[row.k]||row.k) : 'এই টপিকটি রুটিনের সব জায়গায় বদলাবে') + '</p>' +
+    '<div class="field">বিষয়<select id="editSubj">' + subs.map(s => '<option value="' + esc(s) + '"' + (s===curS?' selected':'') + '>' + esc(s) + '</option>').join('') + '</select></div>' +
+    '<label class="field mt8">টপিক / অধ্যায়<textarea id="editLabel">' + esc(curL) + '</textarea></label>' +
+    (hasRow ? '<div class="field mt8">কোথায় বদলাবে?' +
+      '<div class="seg"><label><input type="radio" name="scope" value="all" checked><span>সব দিনে</span></label>' +
+      '<label><input type="radio" name="scope" value="day"><span>শুধু এই দিনে</span></label></div></div>' : '') +
+    '<div class="actions">' +
+      ((state.edits[key] || (hasRow && state.rowEdits[row.rowKey])) ? '<button class="btn small ghost" data-mact="reset">↺ আগের নাম</button>' : '') +
+      '<button class="btn" data-mact="cancel">বাতিল</button>' +
+      '<button class="btn primary" data-mact="save">💾 সেভ করো</button>' +
+    '</div>' +
+  '</div></div>';
+  const ta = $('#editLabel'); if (ta){ setTimeout(() => { ta.focus(); }, 40); }
+}
+function closeModal(){ ui.modal = null; $('#modalRoot').innerHTML = ''; }
+function saveEdit(){
+  if (!ui.modal || ui.modal.type !== 'edit') return;
+  const {key, rowKey} = ui.modal;
+  const s = $('#editSubj').value;
+  const l = $('#editLabel').value.trim();
+  if (!l) return toast('টপিকের নাম খালি রাখা যাবে না');
+  const scopeEl = document.querySelector('input[name="scope"]:checked');
+  const scope = scopeEl ? scopeEl.value : 'all';
+  const base = baseMeta(key);
+  if (scope === 'day' && rowKey){
+    state.rowEdits[rowKey] = {s, l};
+  } else {
+    const e = {};
+    if (s !== base.s) e.s = s;
+    if (l !== base.l) e.l = l;
+    if (Object.keys(e).length) state.edits[key] = Object.assign(state.edits[key]||{}, e);
+    else delete state.edits[key];
+    ROWS.forEach(r => { if (r.key === key) delete state.rowEdits[r.rowKey]; });
+  }
+  closeModal();
+  saveSoon(); render();
+  toast('বদল সেভ হয়েছে ✓');
+}
+function resetEdit(){
+  if (!ui.modal || ui.modal.type !== 'edit') return;
+  const {key, rowKey} = ui.modal;
+  if (rowKey && state.rowEdits[rowKey]) delete state.rowEdits[rowKey];
+  else delete state.edits[key];
+  closeModal(); saveSoon(); render(); toast('আগের নামে ফেরানো হয়েছে');
+}
+
+/* ---------- import / export ---------- */
+function download(name, text, type){
+  const blob = new Blob([text], {type:type||'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+function exportJSON(){
+  saveLocal();
+  download('mission-progress-' + todayISO() + '.json', JSON.stringify(pack(), null, 2));
+  toast('Export হয়েছে — JSON ফাইল ডাউনলোড হচ্ছে');
+}
+function exportCSV(){
+  const rows = [['Day','Date','Subject','Topic','Kind','Status','Read','Basic','CQ','MCQ','SQ','Minutes']];
+  ROWS.forEach(r => {
+    const m = rowMeta(r), it = itemOf(r.key), st = statusOf(r.key);
+    rows.push([r.day, dateForDay(r.day), m.s, m.l, KIND_LABEL[r.k]||r.k, st.label,
+      it.st.read?1:0, it.st.basic?1:0, it.st.cq?1:0, it.st.mcq?1:0, it.st.sq?1:0, Math.round((it.t||0)/60)]);
+  });
+  const csv = '\ufeff' + rows.map(row => row.map(x => '"' + String(x).replace(/"/g,'""') + '"').join(',')).join('\r\n');
+  download('mission-progress-' + todayISO() + '.csv', csv, 'text/csv;charset=utf-8');
+  toast('CSV Export হয়েছে');
+}
+async function importFile(file){
+  try {
+    const obj = JSON.parse(await file.text());
+    const s = normalize(obj.state || obj);
+    if (!s.items || typeof s.items !== 'object') throw new Error('ফরম্যাট ঠিক নেই');
+    if (!confirm('এই ফাইলের অগ্রগতি বর্তমান অগ্রগতির জায়গায় বসবে। চালিয়ে যাবে?')) return;
+    state = s;
+    ALL_KEYS.forEach(k => { if (!state.items[k]) state.items[k] = {st:blankStages(), t:0}; });
+    ui.day = currentDayNo();
+    saveLocal(); render();
+    if (dirHandle) autoFolderSave();
+    toast('Import হয়েছে ✓');
+  } catch(e){ toast('Import হয়নি: ' + e.message); }
+}
+function resetProgress(){
+  if (!confirm('সব টিক, টাইমার, স্ট্রিক মুছে যাবে। নিশ্চিত?')) return;
+  ALL_KEYS.forEach(k => { state.items[k] = {st:blankStages(), t:0}; });
+  state.activity = {}; state.focusLog = {}; state.focusSessions = 0;
+  saveLocal(); render(); toast('অগ্রগতি রিসেট হয়েছে');
+}
+function resetRoutine(){
+  if (!confirm('সব বিষয়/টপিকের সম্পাদনা মুছে মূল PDF-এর নাম ফিরবে। নিশ্চিত?')) return;
+  state.edits = {}; state.rowEdits = {};
+  saveLocal(); render(); toast('নাম আগের মতো হয়েছে');
+}
+function resetAll(){
+  if (!confirm('অগ্রগতি, নোট, সম্পাদনা — সবকিছু মুছে যাবে। একদম নিশ্চিত?')) return;
+  state = normalize(blankState());
+  saveLocal(); render(); toast('সব রিসেট হয়েছে');
+}
+
+/* ---------- notes ---------- */
+function addNote(){
+  const text = $('#nText').value.trim();
+  if (!text) return toast('আগে নোট লেখো');
+  state.notes.push({id: Date.now().toString(36), type:$('#nType').value, subj:$('#nSubj').value, text, at:todayISO()});
+  saveSoon(); render(); toast('নোট যোগ হয়েছে ✓');
+}
+
+/* ---------- settings actions ---------- */
+function setFocusSettings(){
+  const f = +$('#setFocus').value, sh = +$('#setShort').value, lo = +$('#setLong').value;
+  if (!(f>0 && sh>0 && lo>0)) return toast('সময় ১ মিনিটের বেশি হতে হবে');
+  state.settings.focus = clamp(f,1,180); state.settings.short = clamp(sh,1,60); state.settings.long = clamp(lo,1,90);
+  if (!ui.focusRun){ ui.focusLeft = focusModeSecs(); }
+  saveSoon(); render(); toast('টাইমার সেট হয়েছে ✓');
+}
+async function askNotify(){
+  if (!('Notification' in window)) return toast('এই ব্রাউজারে নোটিফিকেশন নেই');
+  const p = await Notification.requestPermission();
+  state.settings.notify = p === 'granted';
+  saveSoon();
+  toast(p === 'granted' ? 'নোটিফিকেশন চালু ✓' : 'অনুমতি দেওয়া হয়নি');
+}
+async function removeFolder(){
+  dirHandle = null; folderErr = '';
+  try { await idbSet('dir', null); } catch(e){}
+  render(); toast('ফোল্ডার আলাদা করা হয়েছে');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const mbtn = e.target.closest('[data-mact]');
+  if (mbtn){
+    const a = mbtn.dataset.mact;
+    if (a === 'backdrop' && e.target !== mbtn) return;
+    if (a === 'save') saveEdit();
+    else if (a === 'cancel' || a === 'backdrop') closeModal();
+    else if (a === 'reset') resetEdit();
+    return;
+  }
+  const tab = e.target.closest('[data-tab]');
+  if (tab){ ui.tab = tab.dataset.tab; closeModal(); render(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  const filter = e.target.closest('[data-filter]');
+  if (filter && !filter.dataset.act){ ui.filter = filter.dataset.filter; render(); return; }
+  const sfilter = e.target.closest('[data-sfilter]');
+  if (sfilter){ ui.subjFilter = sfilter.dataset.sfilter; render(); return; }
+  const stage = e.target.closest('[data-stage]');
+  if (stage){ toggleStage(stage.dataset.key, stage.dataset.stage); return; }
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const a = el.dataset.act;
+  const key = el.dataset.key;
+  switch(a){
+    case 'save': saveAll(); return;
+    case 'folder': pickFolder(); return;
+    case 'export': exportJSON(); return;
+    case 'import': { const inp = $('#fileImport'); if (inp) inp.click(); return; }
+    case 'csv': exportCSV(); return;
+    case 'theme': toggleTheme(); return;
+    case 'dnd': openDnd(); return;
+    case 'prev': stopTaskTimer(); ui.day = Math.max(1, ui.day-1); ui.filter='all'; render(); window.scrollTo({top:0,behavior:'smooth'}); return;
+    case 'next': stopTaskTimer(); ui.day = Math.min(TOTAL_DAYS, ui.day+1); ui.filter='all'; render(); window.scrollTo({top:0,behavior:'smooth'}); return;
+    case 'today': ui.day = currentDayNo(); ui.filter='all'; ui.tab='today'; render(); return;
+    case 'routine': ui.tab='routine'; render(); return;
+    case 'goday': ui.day = +el.dataset.d; ui.filter='all'; ui.tab='today'; render(); window.scrollTo({top:0,behavior:'smooth'}); return;
+    case 'markAll': markAll(key, true); return;
+    case 'clearAll': markAll(key, false); return;
+    case 'dayAll': markDayAll(dayObj(ui.day), el.dataset.on === '1'); return;
+    case 'taskTimer': toggleTaskTimer(key); return;
+    case 'edit': openEdit(key, el.dataset.row || null); return;
+    case 'toggleSubj': {
+      const s = el.dataset.s;
+      if (ui.open.has(s)) ui.open.delete(s); else ui.open.add(s);
+      const list = $('#subjList'); if (list) { list.innerHTML = subjectsListHTML(); } else render();
+      return;
+    }
+    case 'openAll': allSubjects().forEach(s => ui.open.add(s)); render(); return;
+    case 'closeAll': ui.open.clear(); render(); return;
+    case 'focusToggle': ui.focusRun ? focusPause() : focusStart(); return;
+    case 'focusReset': focusReset(); return;
+    case 'focusMode': focusPause(); ui.focusMode = el.dataset.m; ui.focusLeft = focusModeSecs(); render(); return;
+    case 'focusSettings': setFocusSettings(); return;
+    case 'notify': askNotify(); return;
+    case 'dndStart': dndToggle(); return;
+    case 'dndReset': dndReset(); return;
+    case 'dndClose': closeDnd(); return;
+    case 'addNote': addNote(); return;
+    case 'noteFilter': ui.noteFilter = el.dataset.f; render(); return;
+    case 'delNote': state.notes = state.notes.filter(n => n.id !== el.dataset.id); saveSoon(); render(); return;
+    case 'resetProgress': resetProgress(); return;
+    case 'resetRoutine': resetRoutine(); return;
+    case 'resetAll': resetAll(); return;
+    case 'removeFolder': removeFolder(); return;
+    default: return;
+  }
+});
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'q'){
+    ui.q = e.target.value;
+    const list = $('#subjList'); if (list) list.innerHTML = subjectsListHTML();
+  }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'startDate'){
+    const v = e.target.value;
+    if (!v) return;
+    if (daysBetween(v, todayISO()) < -3650) return toast('তারিখ ঠিক নেই');
+    state.start = v;
+    ui.day = currentDayNo();
+    saveLocal(); render(); toast('রুটিন শুরুর তারিখ বদলেছে');
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    if (ui.modal) closeModal();
+    else if (!$('#dnd').hidden) closeDnd();
+    return;
+  }
+  if (e.target.matches('input,textarea,select')) return;
+  if (e.key === 'ArrowLeft'){ document.querySelector('[data-act="prev"]')?.click(); }
+  if (e.key === 'ArrowRight'){ document.querySelector('[data-act="next"]')?.click(); }
+});
+$('#fileImport').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (f) await importFile(f);
+});
+
+window.addEventListener('beforeunload', () => { flushTaskTimer(); if (ui.dirty) saveLocal(); });
+window.addEventListener('pagehide', () => { flushTaskTimer(); if (ui.dirty) saveLocal(); });
+window.addEventListener('visibilitychange', () => {
+  if (document.hidden){ flushTaskTimer(); if (ui.dirty) saveLocal(); }
+});
+
+/* ---------- clock ---------- */
+function tickClock(){
+  const c = $('#clock'); if (c) c.textContent = fmtClock();
+  if (!$('#dnd').hidden) dndUpdate();
+  document.querySelectorAll('[data-time]').forEach(el => {
+    const k = el.dataset.time;
+    if (ui.runKey === k){
+      const t = ui.runBase + Math.floor((Date.now() - ui.runAt)/1000);
+      el.textContent = '⏱ ' + hms(t);
+    }
+  });
+}
+
+/* ---------- init ---------- */
+async function init(){
+  try {
+    const th = localStorage.getItem(APP.themeKey);
+    if (th) document.documentElement.dataset.theme = th;
+  } catch(e){}
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(APP.key) || 'null'); } catch(e){}
+  state = normalize(saved || blankState());
+  if (state.settings.theme){
+    try { document.documentElement.dataset.theme = state.settings.theme; } catch(e){}
+  }
+  await restoreFolder();
+  ui.day = currentDayNo();
+  ui.focusLeft = focusModeSecs();
+  ui.focusMode = 'focus';
+  render();
+  tickClock();
+  ui.clockTimer = setInterval(tickClock, 15000);
+  setInterval(() => { if (ui.dirty) saveLocal(); }, 20000);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+</script>
+</body>
+</html>
